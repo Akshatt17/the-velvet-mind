@@ -1,5 +1,7 @@
 # Handoff docs
 
+> **These plans are finished.** The redesign shipped and the brain-flower model was removed. Only `scene-architecture.md` is still useful, and its model and lighting parts no longer apply. For the current state, read the root [`CLAUDE.md`](../../CLAUDE.md).
+
 Portable context so a fresh Claude (on any machine, after `git clone`) can pick up this project without the original chat history. Start with the root [`CLAUDE.md`](../../CLAUDE.md), then read here as needed.
 
 ## Contents
