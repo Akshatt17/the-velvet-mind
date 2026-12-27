@@ -15,7 +15,7 @@ const Booking = () => (
         </p>
         {/* TODO: Implement booking calendar and payment integration */}
         <div className="glass-panel p-8 max-w-md mx-auto">
-          <p className="text-sm text-foreground/75">Want to be notified when booking is available? Subscribe to our newsletter on the homepage.</p>
+          <p className="text-sm text-foreground/75">Until then, you can explore the articles and self-assessment tools.</p>
         </div>
       </div>
     </section>

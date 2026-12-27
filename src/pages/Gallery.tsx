@@ -4,7 +4,7 @@ import { VideoCard } from "@/components/MediaCard";
 // Audio pieces are temporarily removed from the site (kept for later):
 // import { AudioCard } from "@/components/MediaCard";
 import { Button } from "@/components/ui/button";
-import mediaData from "@/data/media.json";
+import { videos } from "@/lib/videos";
 import { ImageGallery } from "@/components/gallery/images";
 
 type MediaType = "all" | "audio" | "video" | "images";
@@ -18,7 +18,7 @@ const Gallery = () => {
   const categories = useMemo(() => {
     // Audio categories omitted while audio pieces are disabled:
     // const audioCategories = mediaData.audio.map((a) => a.category);
-    const videoCategories = mediaData.video.map((v) => v.category);
+    const videoCategories = videos.map((v) => v.category);
     return [...new Set([...videoCategories])];
   }, []);
 
@@ -40,7 +40,7 @@ const Gallery = () => {
   // Filter media
   const filteredVideo = useMemo(() => {
     if (mediaType === "audio" || mediaType === "images") return [];
-    return mediaData.video.filter((item) => {
+    return videos.filter((item) => {
       if (categoryFilter !== "all" && item.category !== categoryFilter) return false;
       if (durationFilter !== "all") {
         const mins = parseInt(item.duration.split(":")[0]);
@@ -64,13 +64,14 @@ const Gallery = () => {
               Gallery
             </h1>
             <p className="text-lg text-foreground/80">
-              Brief moments of mindfulness through video and visual content designed to support your daily wellbeing.
+              Brief moments of mindfulness through visual content designed to support your daily wellbeing.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Filters */}
+      {/* Filters (only useful once there are videos to filter) */}
+      {videos.length > 0 && (
       <section>
         <div className="container-custom px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
@@ -137,6 +138,7 @@ const Gallery = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Audio pieces are temporarily removed from the site (kept for later):
       {filteredAudio.length > 0 && (

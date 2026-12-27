@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import AssessmentTools from "@/components/AssessmentTools";
 import LatestArticles from "@/components/LatestArticles";
 import GalleryPreview from "@/components/GalleryPreview";
-import Newsletter from "@/components/Newsletter";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
 import ReflectionScene from "@/components/scene/ReflectionScene";
 import DepthSection from "@/components/landing/DepthSection";
@@ -42,9 +41,7 @@ const Index = () => {
               <GalleryPreview />
             </DepthSection>
 
-            <DepthSection ariaLabel="Newsletter">
-              <Newsletter />
-            </DepthSection>
+            {/* Newsletter is hidden until a mailing service is connected. */}
           </main>
           <Footer />
         </div>

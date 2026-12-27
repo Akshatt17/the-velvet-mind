@@ -2,12 +2,12 @@ import { useParams, Link } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Clock } from "lucide-react";
-import mediaData from "@/data/media.json";
+import { videos } from "@/lib/videos";
 import { youtubeEmbedUrl } from "@/lib/youtube";
 
 const VideoDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const video = mediaData.video.find((v) => v.slug === slug);
+  const video = videos.find((v) => v.slug === slug);
 
   if (!video) {
     return (

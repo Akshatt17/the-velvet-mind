@@ -1,4 +1,3 @@
-import { Instagram, Twitter, Facebook } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const footerLinks = [
@@ -12,18 +11,12 @@ const footerLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const socialLinks = [
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Facebook, href: "#", label: "Facebook" },
-];
-
 /** A floating translucent slab — the scene (or page tint) shows through it. */
 const Footer = () => {
   return (
     <footer className="px-4 pb-6 pt-10 sm:px-6 lg:px-8">
       <div className="glass-panel mx-auto max-w-6xl px-6 py-10 sm:px-10">
-        <div className="grid gap-10 md:grid-cols-3 lg:gap-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
           {/* Brand Column */}
           <div>
             <h3 className="mb-3 font-serif text-2xl font-semibold text-foreground">
@@ -53,24 +46,6 @@ const Footer = () => {
             </nav>
           </div>
 
-          {/* Social Column */}
-          <div>
-            <h4 className="mb-3 font-serif text-base font-semibold text-foreground">
-              Connect With Us
-            </h4>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 text-primary transition-colors duration-200 hover:bg-card/60"
-                >
-                  <social.icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Crisis Disclaimer */}

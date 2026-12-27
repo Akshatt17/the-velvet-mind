@@ -25,12 +25,12 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 - **Dev handles** (`import.meta.env.DEV` only) for verifying in the browser: `window.__sceneDebug` `{cameraY, progress}`, `window.__morphDebug` `{stage, beat}`, `window.__forceStage` (force a stage 0..5), `window.__sceneSnap` (make scene damping instant), `window.__lenis` (scripted scroll). To inspect the scene unobstructed, temporarily hide the `z-10` content layer.
 
 ### DOM content
-`Index.tsx` → `Header`, `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, `Newsletter`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
+`Index.tsx` → `Header`, `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
 
 ## Current status
 - The redesign is **finished, merged and deployed**: glass panels on every page, the scene site-wide, and the rename.
 - The **brain-flower model was removed**, and the morphing petal centerpiece is **commented out** in `SceneCanvas.tsx` until a later redesign.
-- Not wired up yet: the contact page (`src/pages/Contact.tsx`) shows a "Messages Open Soon" notice instead of a form, the newsletter form (`src/components/Newsletter.tsx`) only logs, and the footer social links are `#`.
+- Not wired up yet: the contact page (`src/pages/Contact.tsx`) shows a "Messages Open Soon" notice instead of a form, the newsletter (`src/components/Newsletter.tsx`) is unmounted, and the footer has no social links yet. Videos in `media.json` stay hidden until they have a real `youtubeId`.
 - Booking is an intentional "Coming Soon" page.
 
 ## Hard constraints (do not break)
