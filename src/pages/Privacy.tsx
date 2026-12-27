@@ -1,4 +1,5 @@
 import PageLayout from "@/components/PageLayout";
+import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
 
 const Privacy = () => (
@@ -28,16 +29,20 @@ const Privacy = () => (
                 Information We Collect
               </h2>
               <div className="prose prose-lg max-w-none text-foreground/80">
-                <p className="mb-4">
-                  We collect information you provide directly, such as when you subscribe to our 
-                  newsletter or use our self-assessment tools.
+                <p>
+                  We collect only what you choose to send us through the contact form: your name, your email address and your message. Please don't include medical details.
                 </p>
-                <ul className="space-y-2">
-                  <li>Email address (when you subscribe or save assessment results)</li>
-                  <li>Name (optional, when provided)</li>
-                  <li>Assessment responses (stored locally on your device unless you opt to save)</li>
-                  <li>Basic usage analytics (anonymized)</li>
-                </ul>
+              </div>
+            </div>
+
+            <div className="glass-panel p-6">
+              <h2 className="font-serif text-2xl font-bold text-primary mb-4">
+                Self-Assessments
+              </h2>
+              <div className="prose prose-lg max-w-none text-foreground/80">
+                <p>
+                  Your answers and results stay in your browser while the page is open. They are not saved, and they are not sent to us or anyone else. Closing or refreshing the page clears them.
+                </p>
               </div>
             </div>
 
@@ -46,27 +51,46 @@ const Privacy = () => (
                 How We Use Your Information
               </h2>
               <div className="prose prose-lg max-w-none text-foreground/80">
+                <p>
+                  We use your message and contact details only to reply to you. We don't sell them, use them for advertising or add you to a mailing list.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-panel p-6">
+              <h2 className="font-serif text-2xl font-bold text-primary mb-4">
+                Services We Rely On
+              </h2>
+              <div className="prose prose-lg max-w-none text-foreground/80">
+                <p>
+                  A few companies help run this site and handle some data as they do:
+                </p>
                 <ul className="space-y-2">
-                  <li>To provide and improve our services</li>
-                  <li>To send newsletters and updates (with your consent)</li>
-                  <li>To respond to your inquiries</li>
-                  <li>To personalize your experience when you opt in</li>
+                  <li>GitHub hosts the site and may log visitors' IP addresses for security</li>
+                  <li>Google delivers contact form messages to our mailbox</li>
+                  <li>Google Fonts supplies the site's lettering, so your browser contacts Google when a page loads</li>
                 </ul>
               </div>
             </div>
 
             <div className="glass-panel p-6">
               <h2 className="font-serif text-2xl font-bold text-primary mb-4">
-                Data Storage & Security
+                Cookies and Analytics
               </h2>
               <div className="prose prose-lg max-w-none text-foreground/80">
-                <p className="mb-4">
-                  Assessment results are stored locally on your device by default. They are only 
-                  transmitted to our servers if you explicitly choose to save and receive your results via email.
-                </p>
                 <p>
-                  We implement appropriate security measures to protect your personal information 
-                  against unauthorized access, alteration, disclosure, or destruction.
+                  We don't set cookies, run analytics or track you across other websites.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-panel p-6">
+              <h2 className="font-serif text-2xl font-bold text-primary mb-4">
+                Security
+              </h2>
+              <div className="prose prose-lg max-w-none text-foreground/80">
+                <p>
+                  Contact form messages are encrypted on their way to Google. Email is not end-to-end encrypted, so please keep sensitive details for a private consultation.
                 </p>
               </div>
             </div>
@@ -76,12 +100,14 @@ const Privacy = () => (
                 Your Rights
               </h2>
               <div className="prose prose-lg max-w-none text-foreground/80">
+                <p>
+                  You can ask us at any time to:
+                </p>
                 <ul className="space-y-2">
-                  <li>Access your personal data</li>
-                  <li>Request correction of inaccurate data</li>
-                  <li>Request deletion of your data</li>
-                  <li>Opt out of marketing communications</li>
-                  <li>Withdraw consent at any time</li>
+                  <li>Tell you what personal data we hold about you</li>
+                  <li>Correct it</li>
+                  <li>Delete it</li>
+                  <li>Stop using it, by withdrawing your consent</li>
                 </ul>
               </div>
             </div>
@@ -92,17 +118,18 @@ const Privacy = () => (
               </h2>
               <div className="prose prose-lg max-w-none text-foreground/80">
                 <p>
-                  If you have any questions about this Privacy Policy, please contact us at{" "}
-                  <a href="mailto:privacy@thevelvetmind.com" className="text-primary hover:underline">
-                    privacy@thevelvetmind.com
-                  </a>
+                  If you have any questions about this policy or want to use your rights, please write to us through the{" "}
+                  <Link to="/contact" className="text-primary hover:underline">
+                    contact page
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
           </div>
 
           <p className="text-sm text-foreground/60 mt-8 text-center">
-            Last updated: December 2024
+            Last updated: December 2026
           </p>
         </div>
       </div>
