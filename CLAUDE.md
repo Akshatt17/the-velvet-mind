@@ -30,7 +30,7 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 ## Current status
 - The redesign is **finished, merged and deployed**: glass panels on every page, the scene site-wide, and the rename.
 - The **brain-flower model was removed**, and the morphing petal centerpiece is **commented out** in `SceneCanvas.tsx` until a later redesign.
-- Not wired up yet: the contact page (`src/pages/Contact.tsx`) shows a "Messages Open Soon" notice instead of a form, the newsletter (`src/components/Newsletter.tsx`) is unmounted, and the footer has no social links yet. Videos in `media.json` stay hidden until they have a real `youtubeId`.
+- Not wired up yet: the contact form is built but shows a "Messages Open Soon" notice until `CONTACT_ENDPOINT` in `src/lib/contact.ts` is set (steps in `docs/contact/README.md`), the newsletter (`src/components/Newsletter.tsx`) is unmounted, and the footer has no social links yet. Videos in `media.json` stay hidden until they have a real `youtubeId`.
 - Booking is an intentional "Coming Soon" page.
 
 ## Hard constraints (do not break)
