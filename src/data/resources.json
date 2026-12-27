@@ -68,28 +68,5 @@
       "url": "https://www.psychologytoday.com/us/therapists",
       "category": "Professional Help"
     }
-  ],
-  "crisisResources": [
-    {
-      "id": "1",
-      "title": "988 Suicide and Crisis Lifeline",
-      "description": "24/7 free and confidential support for people in distress.",
-      "phone": "988",
-      "url": "https://988lifeline.org"
-    },
-    {
-      "id": "2",
-      "title": "Crisis Text Line",
-      "description": "Text HOME to 741741 to connect with a trained crisis counselor.",
-      "phone": "Text HOME to 741741",
-      "url": "https://www.crisistextline.org"
-    },
-    {
-      "id": "3",
-      "title": "SAMHSA National Helpline",
-      "description": "Free, confidential, 24/7 treatment referral and information service.",
-      "phone": "1-800-662-4357",
-      "url": "https://www.samhsa.gov/find-help/national-helpline"
-    }
   ]
 }

@@ -1,5 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { EMERGENCY, TELE_MANAS } from "@/data/helplines";
 
 const CrisisBox = () => {
   return (
@@ -14,17 +15,21 @@ const CrisisBox = () => {
           </p>
           <div className="flex flex-wrap gap-3 text-sm">
             <a 
-              href="tel:988" 
+              href={TELE_MANAS.href}
               className="text-primary font-medium hover:underline"
             >
-              988 Suicide & Crisis Lifeline
+              {TELE_MANAS.label}
+            </a>
+            <span className="text-muted-foreground">|</span>
+            <a href={EMERGENCY.href} className="text-primary font-medium hover:underline">
+              Emergency: call 112
             </a>
             <span className="text-muted-foreground">|</span>
             <Link 
-              to="/resources" 
+              to="/crisis"
               className="text-primary font-medium hover:underline"
             >
-              View All Resources
+              View All Crisis Resources
             </Link>
           </div>
         </div>

@@ -78,8 +78,8 @@ const Footer = () => {
           <p className="text-center text-xs leading-relaxed text-foreground/70">
             <strong className="text-foreground/90">Crisis Support:</strong> If
             you are in crisis or experiencing thoughts of self-harm, please
-            reach out to a crisis helpline immediately. In the US, call or text
-            988 for the Suicide and Crisis Lifeline. This website is not a
+            reach out to a crisis helpline immediately. In India, call Tele
+            MANAS on 14416 (free, 24/7), or 112 in an emergency. This website is not a
             substitute for professional mental health care.
           </p>
         </div>

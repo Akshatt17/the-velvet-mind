@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import CrisisBox from "@/components/CrisisBox";
+import { EMERGENCY, TELE_MANAS } from "@/data/helplines";
 import ScoringDialog from "./ScoringDialog";
 import { 
   CheckCircle, 
@@ -126,11 +127,11 @@ const ResultsScreen = ({
                 {config.crisis.message}
               </p>
               <div className="space-y-2 text-sm">
-                <a href="tel:988" className="block text-primary font-medium hover:underline">
-                  988 Suicide & Crisis Lifeline
+                <a href={TELE_MANAS.href} className="block text-primary font-medium hover:underline">
+                  {TELE_MANAS.label} (free, 24/7)
                 </a>
-                <a href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer" className="block text-primary font-medium hover:underline">
-                  Crisis Text Line - Text HOME to 741741
+                <a href={EMERGENCY.href} className="block text-primary font-medium hover:underline">
+                  In immediate danger: call 112
                 </a>
                 <Link to="/crisis" className="block text-primary font-medium hover:underline">
                   View All Crisis Resources

@@ -1,5 +1,6 @@
 import PageLayout from "@/components/PageLayout";
-import { Phone, MessageCircle, Globe, AlertTriangle, Heart } from "lucide-react";
+import { EMERGENCY, HELPLINE_DIRECTORY, TELE_MANAS } from "@/data/helplines";
+import { Phone, Globe, AlertTriangle } from "lucide-react";
 
 const Crisis = () => (
   <PageLayout>
@@ -28,14 +29,14 @@ const Crisis = () => (
               Need Immediate Help?
             </h2>
             <p className="text-foreground/80 mb-6">
-              If you are in immediate danger or experiencing a medical emergency, please call emergency services.
+              If you are in immediate danger or experiencing a medical emergency, please call 112 in India, or your local emergency number elsewhere.
             </p>
             <a
-              href="tel:911"
+              href={EMERGENCY.href}
               className="inline-flex items-center gap-2 bg-destructive text-destructive-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:bg-destructive/90 transition-colors"
             >
               <Phone className="w-6 h-6" />
-              Call 911
+              {EMERGENCY.label}
             </a>
           </div>
 
@@ -52,33 +53,14 @@ const Crisis = () => (
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-foreground text-lg mb-1">
-                    988 Suicide & Crisis Lifeline
+                    {TELE_MANAS.name} (India)
                   </h3>
                   <p className="text-foreground/75 text-sm mb-3">
-                    Free, confidential support for people in distress, 24/7.
+                    India's national mental health helpline. Free, 24/7, in English and many Indian languages.
                   </p>
-                  <a href="tel:988" className="text-primary font-medium hover:underline">
-                    Call or Text 988
+                  <a href={TELE_MANAS.href} className="text-primary font-medium hover:underline">
+                    Call 14416
                   </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="glass-panel p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <MessageCircle className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground text-lg mb-1">
-                    Crisis Text Line
-                  </h3>
-                  <p className="text-foreground/75 text-sm mb-3">
-                    Free, 24/7 support for those in crisis. Text from anywhere in the US.
-                  </p>
-                  <span className="text-primary font-medium">
-                    Text HOME to 741741
-                  </span>
                 </div>
               </div>
             </div>
@@ -90,13 +72,13 @@ const Crisis = () => (
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-foreground text-lg mb-1">
-                    International Association for Suicide Prevention
+                    Find A Helpline (Worldwide)
                   </h3>
                   <p className="text-foreground/75 text-sm mb-3">
-                    Find crisis centers around the world.
+                    Free helplines listed by country and topic.
                   </p>
                   <a 
-                    href="https://www.iasp.info/resources/Crisis_Centres/" 
+                    href={HELPLINE_DIRECTORY}
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="text-primary font-medium hover:underline"
@@ -107,43 +89,19 @@ const Crisis = () => (
               </div>
             </div>
 
-            <div className="glass-panel p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Heart className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground text-lg mb-1">
-                    SAMHSA National Helpline
-                  </h3>
-                  <p className="text-foreground/75 text-sm mb-3">
-                    Free, confidential, 24/7 treatment referral and information service.
-                  </p>
-                  <a href="tel:1-800-662-4357" className="text-primary font-medium hover:underline">
-                    1-800-662-HELP (4357)
-                  </a>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Additional Resources */}
           <div className="glass-panel p-8">
             <h2 className="font-serif text-2xl font-bold text-primary mb-6">
-              Additional Support
+              If You Are in the US
             </h2>
             <div className="space-y-4 text-foreground/80">
               <p>
-                <strong>Veterans Crisis Line:</strong> Call 988, then Press 1, or text 838255
+                <strong>988 Suicide & Crisis Lifeline:</strong> Call or text 988
               </p>
               <p>
-                <strong>Trevor Project (LGBTQ+ Youth):</strong> Call 1-866-488-7386 or text START to 678-678
-              </p>
-              <p>
-                <strong>National Domestic Violence Hotline:</strong> 1-800-799-7233
-              </p>
-              <p>
-                <strong>NAMI Helpline:</strong> 1-800-950-NAMI (6264)
+                <strong>Emergency services:</strong> Call 911
               </p>
             </div>
           </div>
