@@ -1,8 +1,15 @@
 import PageLayout from "@/components/PageLayout";
+import BookingCard from "@/components/BookingCard";
+import { SITE_LINKS } from "@/data/site-links";
 import { Calendar } from "lucide-react";
 
 const Booking = () => (
   <PageLayout>
+    {SITE_LINKS.booking ? (
+      <section className="section-padding min-h-[60vh] flex items-center">
+        <div className="container-custom max-w-xl px-4"><BookingCard href={SITE_LINKS.booking} /></div>
+      </section>
+    ) : (
     <section className="section-padding min-h-[60vh] flex items-center">
       <div className="container-custom radial-tint px-4 py-6 sm:px-6 lg:px-8 text-center">
         <div className="w-20 h-20 bg-sage/25 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -19,6 +26,7 @@ const Booking = () => (
         </div>
       </div>
     </section>
+    )}
   </PageLayout>
 );
 export default Booking;

@@ -1,4 +1,6 @@
+import { Instagram, Twitter, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SITE_CREDIT, SITE_LINKS } from "@/data/site-links";
 
 const footerLinks = [
   { label: "About", href: "/about" },
@@ -10,6 +12,12 @@ const footerLinks = [
   { label: "Crisis Resources", href: "/crisis" },
   { label: "Contact", href: "/contact" },
 ];
+
+const socialLinks = [
+  { icon: Instagram, href: SITE_LINKS.instagram, label: "Instagram" },
+  { icon: Youtube, href: SITE_LINKS.youtube, label: "YouTube" },
+  { icon: Twitter, href: SITE_LINKS.x, label: "X (Twitter)" },
+].filter((social) => social.href !== "");
 
 /** A floating translucent slab — the scene (or page tint) shows through it. */
 const Footer = () => {
@@ -26,6 +34,27 @@ const Footer = () => {
               A sanctuary for healing, reflection, and personal growth.
               Supporting your journey toward inner peace and transformation.
             </p>
+            {socialLinks.length > 0 && (
+              <div className="mt-6">
+                <h4 className="mb-3 font-serif text-base font-semibold text-foreground">
+                  Connect With Us
+                </h4>
+                <div className="flex gap-3">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 text-primary transition-colors duration-200 hover:bg-card/60"
+                    >
+                      <social.icon className="h-5 w-5" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Links Column */}
@@ -62,6 +91,16 @@ const Footer = () => {
         {/* Copyright */}
         <p className="mt-6 text-center text-xs text-foreground/50">
           © {new Date().getFullYear()} The Velvet Mind. All rights reserved.
+          <br />
+          Website by{" "}
+          <a
+            href={SITE_CREDIT.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 hover:text-primary hover:underline"
+          >
+            {SITE_CREDIT.name}
+          </a>
         </p>
       </div>
     </footer>

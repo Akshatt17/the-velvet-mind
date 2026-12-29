@@ -1,7 +1,9 @@
 import PageLayout from "@/components/PageLayout";
+import BookingCard from "@/components/BookingCard";
 import ContactForm from "@/components/ContactForm";
 import CrisisBox from "@/components/CrisisBox";
 import logo from "@/assets/logo/velvet-mind-logo.webp";
+import { SITE_LINKS } from "@/data/site-links";
 import { CONTACT_ENDPOINT } from "@/lib/contact";
 
 const Contact = () => {
@@ -19,6 +21,9 @@ const Contact = () => {
       <section className="section-padding">
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mx-auto">
+            {SITE_LINKS.booking && (
+              <div className="mb-10"><BookingCard href={SITE_LINKS.booking} /></div>
+            )}
             {CONTACT_ENDPOINT ? (
               <ContactForm endpoint={CONTACT_ENDPOINT} />
             ) : (
