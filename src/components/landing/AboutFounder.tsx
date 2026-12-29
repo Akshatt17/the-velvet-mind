@@ -20,8 +20,8 @@ const AboutFounder = () => (
         variants={fadeInUp}
         className="font-serif text-xl leading-snug text-foreground sm:text-2xl"
       >
-        A clinical sanctuary for those who have been carrying a heavy weight in
-        silence — where your struggle finally meets understanding.
+        Not every struggle is "just a bad phase", and not every question about
+        your mind should be a guessing game.
       </motion.p>
 
       <motion.div
@@ -47,14 +47,11 @@ const AboutFounder = () => (
 
       <motion.div variants={fadeInUp} className="mt-6 space-y-4">
         <p className="text-sm leading-relaxed text-foreground/85 sm:text-base">
-          <span className="font-semibold text-foreground">My Mission:</span> To
-          bridge the gap between deep soul-searching and clinical care, so no one
-          has to navigate their mental health alone.
-        </p>
-        <p className="text-sm leading-relaxed text-foreground/85 sm:text-base">
-          <span className="font-semibold text-foreground">My Philosophy:</span>{" "}
-          The mind deserves the same care as the body — gently, precisely, and
-          without shame.
+          The Velvet Mind is here to make psychiatry and mental health disorders
+          easier to understand, and less scary to talk about. Whether you are
+          curious about how the brain works, trying to make sense of a diagnosis,
+          or just wondering if what you are feeling is normal, this is a grounded,
+          evidence-based, everyday place to understand your mind a little better.
         </p>
       </motion.div>
 
