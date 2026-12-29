@@ -17,11 +17,11 @@ const About = () => {
             <div className="glass-panel p-8 sm:p-10 space-y-6 text-lg text-foreground/85 leading-relaxed animate-fade-in-up" style={{
             animationDelay: "0.1s"
           }}>
-              <p>
-                The Velvet Mind is a space for people who think deeply, feel intensely, and often find themselves searching for meaning in their emotions. It is meant for moments when you don't need answers immediately—but need understanding first.
+              <p className="text-xl font-medium text-foreground">
+                Not every struggle is "just a bad phase", and not every question about your mind should be a guessing game.
               </p>
               <p>
-                Here, thoughts are explored without rushing, emotions are acknowledged without labeling them as right or wrong, and the mind is seen as something to be understood rather than fixed. It is a place to read slowly, reflect quietly, and reconnect with yourself in a way that feels grounding and honest.
+                The Velvet Mind is here to make psychiatry and mental health disorders easier to understand—and less scary to talk about. Whether you are curious about how the brain works, trying to make sense of a diagnosis, or just wondering if what you are feeling is normal, this is a grounded, evidence-based, everyday place to understand your mind a little better.
               </p>
             </div>
           </div>
@@ -43,13 +43,13 @@ const About = () => {
             {/* Left - Text Content */}
             <div className="glass-panel p-8 space-y-6 text-lg text-foreground/85 leading-relaxed">
               <p className="text-xl font-medium text-foreground">
-                The mind is not fragile—it is adaptive, resilient, and capable of growth.
+                Good mental health is not the absence of bad days—it's having steady ground to stand on when they show up.
               </p>
               <p>
-                Healing does not always mean eliminating pain; sometimes it means understanding it, responding to it differently, and learning to move forward with awareness.
+                Sometimes the right support is medication, sometimes it's therapy or a shift in routine, and often it's both working together. Getting clear answers early is always easier than pushing through in silence.
               </p>
               <p>
-                Every mental health journey is unique, and every step—small or uncertain—is still movement.
+                Sustainable change happens calmly, over time—not overnight.
               </p>
             </div>
 
@@ -59,26 +59,26 @@ const About = () => {
                 What We Believe
               </span>
               <p className="text-lg text-foreground mt-4 mb-6">
-                At The Velvet Mind, we believe that:
+                We believe that:
               </p>
               <ul className="space-y-5">
                 <li className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Sparkles className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="text-lg text-foreground/85 pt-1.5">Insight brings empowerment</span>
+                  <span className="text-lg text-foreground/85 pt-1.5">Naming what you feel lightens its weight</span>
                 </li>
                 <li className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Heart className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="text-lg text-foreground/85 pt-1.5">Compassion creates change</span>
+                  <span className="text-lg text-foreground/85 pt-1.5">Kindness beats self-criticism</span>
                 </li>
                 <li className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
                     <Eye className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="text-lg text-foreground/85 pt-1.5">Awareness makes recovery possible</span>
+                  <span className="text-lg text-foreground/85 pt-1.5">Asking for help is a practical step, not a failure</span>
                 </li>
               </ul>
             </div>
@@ -99,14 +99,14 @@ const About = () => {
 
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
             {[{
-            title: "Accessible Understanding",
-            description: "To make mental health understanding accessible, humane, and stigma-free."
+            title: "Clinical Literacy",
+            description: "To explain mental health conditions in plain, everyday language—without fear, shame, or gatekeeping."
           }, {
             title: "Early Recognition",
-            description: "To help individuals recognise emotional distress early, understand psychiatric conditions with clarity, and feel confident seeking help when needed."
+            description: "To help individuals spot early signs and patterns, separate myths from symptoms, and decide when professional support is required."
           }, {
-            title: "Science & Empathy",
-            description: "To bridge science with empathy—so awareness leads to action, not avoidance."
+            title: "Clinical Warmth",
+            description: "To hold evidence-based care and genuine warmth together, so seeking help feels logical rather than daunting."
           }].map((item, index) => <div key={item.title} className="glass-panel glass-panel-hover p-8" style={{
             animationDelay: `${index * 0.1}s`
           }}>
@@ -171,7 +171,7 @@ const About = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground">Specialization</h4>
-                    <p className="text-foreground/75 text-sm">Anxiety, Depression, Stress Management & Emotional Well-being</p>
+                    <p className="text-foreground/75 text-sm">Anxiety, Depression, Schizophrenia, Addiction, Stress Management, Emotional Well-being and other psychiatric disorders</p>
                   </div>
                 </div>
 
@@ -212,10 +212,13 @@ const About = () => {
                   The Velvet Mind grew from something I kept witnessing again and again—people struggling to find words for what they were feeling inside.
                 </p>
                 <p>
-                  As a psychiatrist, I often noticed that long before any diagnosis entered the conversation, people wanted something much simpler and much deeper: to be heard, to feel understood, and to make sense of their emotions without fear or self-judgment. Many carried questions they had never voiced out loud. Many were afraid of labels, yet quietly searching for clarity and reassurance.
+                  In real clinical practice, I kept seeing the gap between a textbook label and a human life. Long before someone is ready to talk about diagnoses or treatment plans, they're usually sitting with quieter questions: Is this actually a disorder, or am I overreacting? Why does my brain feel this loud? Too often, the only places with answers are either cold medical pages or endless comment sections.
                 </p>
                 <p>
-                  Over time, it became clear to me that mental health needed a quieter, gentler space—one where understanding could begin even before a consultation, and continue long after it ends.
+                  Most people don't arrive wanting a lecture; they arrive wanting to know whether what's happening in their head is common, treatable, or worth bringing to a doctor.
+                </p>
+                <p>
+                  So I built a space that skips the theatrics—honest framing for disorders, realistic expectations for care, and room to breathe.
                 </p>
 
                 {/* Pull Quote */}
@@ -226,7 +229,7 @@ const About = () => {
                 </blockquote>
 
                 <p>
-                  This space is meant to help you understand your thoughts, emotions, and struggles with kindness rather than judgment. Mental health, to me, is not only about illness—it is about awareness, courage, and knowing when to seek support without shame. If this platform helps you pause, reflect, and feel more confident about caring for your mental well-being, then it has fulfilled the purpose I envisioned.
+                  If you walk away feeling slightly more grounded, it's doing its job.
                 </p>
               </div>
             </div>

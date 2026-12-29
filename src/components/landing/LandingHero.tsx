@@ -31,7 +31,7 @@ const LandingHero = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto mb-10 max-w-3xl text-[10px] uppercase tracking-[0.32em] text-deep-plum-soft sm:text-xs"
         >
-          A safe space to put down what you've been carrying
+          A quieter, more thoughtful space for mental health
         </motion.p>
 
         <div className="radial-tint px-6 py-4">

@@ -4,7 +4,6 @@ import ReflectionSection from "@/components/ReflectionSection";
 import AssessmentTools from "@/components/AssessmentTools";
 import GalleryPreview from "@/components/GalleryPreview";
 import LatestArticles from "@/components/LatestArticles";
-import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -17,7 +16,6 @@ const Index = () => {
         <AssessmentTools />
         <GalleryPreview />
         <LatestArticles />
-        <Newsletter />
       </main>
       <Footer />
     </div>

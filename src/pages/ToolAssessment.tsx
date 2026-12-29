@@ -56,10 +56,6 @@ const AssessmentFlow = ({ config }: AssessmentFlowProps) => {
   // State
   const [screen, setScreen] = useState<Screen>("intro");
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [showEmailCapture, setShowEmailCapture] = useState(false);
 
   // Get assessment result (handles standard and custom scoring like MDQ)
   const assessmentResult = useMemo(() => {
@@ -95,30 +91,8 @@ const AssessmentFlow = ({ config }: AssessmentFlowProps) => {
 
   const handleBack = () => setScreen("intro");
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email && consent) {
-      const resultData = {
-        toolId: config.id,
-        score: totalScore,
-        date: new Date().toISOString(),
-        answers,
-        email,
-        name: name || undefined,
-      };
-      const stored = localStorage.getItem("assessmentResults");
-      const existing = stored ? JSON.parse(stored) : [];
-      localStorage.setItem("assessmentResults", JSON.stringify([...existing, resultData]));
-      setShowEmailCapture(false);
-    }
-  };
-
   const handleRetake = () => {
     setAnswers({});
-    setEmail("");
-    setName("");
-    setConsent(false);
-    setShowEmailCapture(false);
     setScreen("intro");
   };
 
@@ -162,16 +136,6 @@ const AssessmentFlow = ({ config }: AssessmentFlowProps) => {
                 scoreInterpretation={scoreInterpretation}
                 showCrisisResources={showCrisisResources}
                 showQuestion9Warning={question9Flagged}
-                answers={answers}
-                email={email}
-                setEmail={setEmail}
-                name={name}
-                setName={setName}
-                consent={consent}
-                setConsent={setConsent}
-                showEmailCapture={showEmailCapture}
-                setShowEmailCapture={setShowEmailCapture}
-                onEmailSubmit={handleEmailSubmit}
                 onRetake={handleRetake}
               />
             )}

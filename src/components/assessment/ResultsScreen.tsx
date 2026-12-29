@@ -1,13 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import CrisisBox from "@/components/CrisisBox";
+import { EMERGENCY, TELE_MANAS } from "@/data/helplines";
 import ScoringDialog from "./ScoringDialog";
 import { 
   CheckCircle, 
   Lock, 
-  Mail, 
   BookOpen, 
   Eye, 
   Wrench, 
@@ -23,17 +21,6 @@ interface ResultsScreenProps {
   scoreInterpretation: ScoreInterpretation;
   showCrisisResources: boolean;
   showQuestion9Warning?: boolean; // For PHQ-9 specific warning
-  answers: Record<number, number>;
-  // Email capture state
-  email: string;
-  setEmail: (email: string) => void;
-  name: string;
-  setName: (name: string) => void;
-  consent: boolean;
-  setConsent: (consent: boolean) => void;
-  showEmailCapture: boolean;
-  setShowEmailCapture: (show: boolean) => void;
-  onEmailSubmit: (e: React.FormEvent) => void;
   onRetake: () => void;
 }
 
@@ -44,16 +31,6 @@ const ResultsScreen = ({
   scoreInterpretation,
   showCrisisResources,
   showQuestion9Warning = false,
-  answers,
-  email,
-  setEmail,
-  name,
-  setName,
-  consent,
-  setConsent,
-  showEmailCapture,
-  setShowEmailCapture,
-  onEmailSubmit,
   onRetake,
 }: ResultsScreenProps) => {
   const navigate = useNavigate();
@@ -69,7 +46,7 @@ const ResultsScreen = ({
       </h1>
       <p className="text-foreground/75 mb-8">
         <Lock className="w-4 h-4 inline mr-1" />
-        Your responses are private and stored only on your device
+        Your responses are private. They are not saved or sent anywhere.
       </p>
 
       {/* Score display */}
@@ -126,11 +103,11 @@ const ResultsScreen = ({
                 {config.crisis.message}
               </p>
               <div className="space-y-2 text-sm">
-                <a href="tel:988" className="block text-primary font-medium hover:underline">
-                  988 Suicide & Crisis Lifeline
+                <a href={TELE_MANAS.href} className="block text-primary font-medium hover:underline">
+                  {TELE_MANAS.label} (free, 24/7)
                 </a>
-                <a href="https://www.crisistextline.org" target="_blank" rel="noopener noreferrer" className="block text-primary font-medium hover:underline">
-                  Crisis Text Line - Text HOME to 741741
+                <a href={EMERGENCY.href} className="block text-primary font-medium hover:underline">
+                  In immediate danger: call 112
                 </a>
                 <Link to="/crisis" className="block text-primary font-medium hover:underline">
                   View All Crisis Resources
@@ -149,75 +126,6 @@ const ResultsScreen = ({
         </p>
       </div>
 
-      {/* Save Results Option */}
-      {!showEmailCapture ? (
-        <div className="glass-panel p-6 mb-6">
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="flex-1 text-left">
-              <h3 className="font-semibold text-foreground mb-1">Save Your Results</h3>
-              <p className="text-sm text-foreground/75">
-                Receive a copy of your results via email to keep for yourself.
-              </p>
-            </div>
-            <Button variant="outline" onClick={() => setShowEmailCapture(true)}>
-              <Mail className="w-4 h-4 mr-2" />
-              Save via Email
-            </Button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={onEmailSubmit} className="glass-panel p-6 mb-6 text-left">
-          <h3 className="font-semibold text-foreground mb-4">Enter Your Email</h3>
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                Email Address <span className="text-destructive">*</span>
-              </label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                Name <span className="text-muted-foreground">(optional)</span>
-              </label>
-              <Input
-                id="name"
-                type="text"
-                placeholder="Your name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-            <div className="flex items-start gap-3">
-              <Checkbox
-                id="consent"
-                checked={consent}
-                onCheckedChange={(checked) => setConsent(checked as boolean)}
-                className="mt-1"
-              />
-              <label htmlFor="consent" className="text-sm text-muted-foreground cursor-pointer">
-                I agree to receive my results via email and understand that my responses 
-                will be saved to personalize my experience.
-              </label>
-            </div>
-            <div className="flex gap-3">
-              <Button type="button" variant="outline" onClick={() => setShowEmailCapture(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" variant="hero" disabled={!email || !consent}>
-                Save Results
-              </Button>
-            </div>
-          </div>
-        </form>
-      )}
-
       {/* Suggested Resources */}
       <div className="glass-panel p-6 mb-8 text-left">
         <h3 className="font-semibold text-foreground mb-4">You May Find These Helpful</h3>
@@ -234,7 +142,7 @@ const ResultsScreen = ({
             className="flex items-center gap-3 p-3 bg-card/50 rounded-xl hover:bg-primary/10 transition-colors"
           >
             <Eye className="w-5 h-5 text-primary" />
-            <span className="text-foreground">Listen to audio reflections</span>
+            <span className="text-foreground">Browse the gallery</span>
           </Link>
           <Link 
             to="/tools" 
