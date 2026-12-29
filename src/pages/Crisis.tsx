@@ -1,6 +1,7 @@
 import PageLayout from "@/components/PageLayout";
-import { EMERGENCY, HELPLINE_DIRECTORY, TELE_MANAS } from "@/data/helplines";
-import { Phone, Globe, AlertTriangle } from "lucide-react";
+import HelplineLinks from "@/components/HelplineLinks";
+import { EMERGENCY, TELE_MANAS } from "@/data/helplines";
+import { Phone, AlertTriangle } from "lucide-react";
 
 const Crisis = () => (
   <PageLayout>
@@ -65,30 +66,10 @@ const Crisis = () => (
               </div>
             </div>
 
-            <div className="glass-panel p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Globe className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground text-lg mb-1">
-                    Find A Helpline (Worldwide)
-                  </h3>
-                  <p className="text-foreground/75 text-sm mb-3">
-                    Free helplines listed by country and topic.
-                  </p>
-                  <a 
-                    href={HELPLINE_DIRECTORY}
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-primary font-medium hover:underline"
-                  >
-                    Visit Website →
-                  </a>
-                </div>
-              </div>
-            </div>
-
+            <h2 className="font-serif text-2xl font-bold text-primary pt-4">
+              More Helplines
+            </h2>
+            <HelplineLinks />
           </div>
 
           {/* Additional Resources */}
