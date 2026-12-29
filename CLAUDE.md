@@ -32,7 +32,6 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 - The **brain-flower model was removed**, and the morphing petal centerpiece is **commented out** in `SceneCanvas.tsx` until a later redesign.
 - Not wired up yet: the contact form is built but shows a "Messages Open Soon" notice until `CONTACT_ENDPOINT` in `src/lib/contact.ts` is set (steps in `docs/contact/README.md`), and the newsletter (`src/components/Newsletter.tsx`) is unmounted. Social and booking addresses live in `src/data/site-links.ts`; an empty one stays hidden. Videos in `media.json` stay hidden until they have a real `youtubeId`.
 - Booking links to Dr. Niharika's external consultation page (`SITE_LINKS.booking`).
-- The X link is empty, so its icon stays hidden.
 
 ## Hard constraints (do not break)
 - **Do NOT change the background scene's look** — the water shader + tints (`src/lib/scene/water-surface-shader.ts`, `SURFACE_TINT`/`DEEP_TINT`, `WaterSurface.tsx`), the `<Canvas linear flat>` colour pipeline, the pista-green petals, the bloom/glow, and the mote drift are all approved and liked.
