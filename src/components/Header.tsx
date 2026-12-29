@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { NavLink } from "./NavLink";
+import logoMark from "@/assets/logo/velvet-mind-mark.webp";
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -22,8 +23,8 @@ const Header = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 lg:h-20 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <Link to="/" className="font-serif text-xl lg:text-2xl font-semibold text-foreground">
-            The Velvet Mind
+          <Link to="/" className="flex items-center" aria-label="The Velvet Mind, home">
+            <img src={logoMark} alt="" width={148} height={144} className="h-11 w-auto lg:h-14" />
           </Link>
 
           {/* Desktop Navigation */}

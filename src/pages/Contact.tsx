@@ -1,6 +1,7 @@
 import PageLayout from "@/components/PageLayout";
 import ContactForm from "@/components/ContactForm";
 import CrisisBox from "@/components/CrisisBox";
+import logo from "@/assets/logo/velvet-mind-logo.webp";
 import { CONTACT_ENDPOINT } from "@/lib/contact";
 
 const Contact = () => {
@@ -9,6 +10,7 @@ const Contact = () => {
       <section className="py-16">
         <div className="container-custom px-4 sm:px-6 lg:px-8 text-center">
           <div className="radial-tint mx-auto max-w-2xl py-6">
+            <img src={logo} alt="The Velvet Mind" width={710} height={630} className="mx-auto mb-8 h-auto w-52 sm:w-60" />
             <h1 className="font-serif text-4xl lg:text-5xl font-bold text-primary mb-4">Contact Us</h1>
             <p className="text-lg text-foreground/80">We'd love to hear from you.</p>
           </div>
