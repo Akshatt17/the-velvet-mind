@@ -59,7 +59,7 @@ const About = () => {
                 What We Believe
               </span>
               <p className="text-lg text-foreground mt-4 mb-6">
-                We believe in:
+                We believe that:
               </p>
               <ul className="space-y-5">
                 <li className="flex items-start gap-4">
