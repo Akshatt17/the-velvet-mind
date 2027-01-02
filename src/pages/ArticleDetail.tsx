@@ -60,8 +60,8 @@ const ArticleDetail = () => {
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <div className="glass-panel max-w-3xl mx-auto p-6 sm:p-10">
             {/* Meta */}
-            <div className="flex flex-wrap items-center gap-4 mb-6 text-sm text-foreground/70">
-              <span className="text-xs font-semibold tracking-wider text-forest uppercase">
+            <div className="flex flex-wrap items-center gap-4 mb-6 text-base text-foreground/70">
+              <span className="text-sm font-semibold tracking-wider text-forest uppercase">
                 {article.category}
               </span>
               <span className="flex items-center gap-1">
@@ -85,7 +85,7 @@ const ArticleDetail = () => {
 
             {/* Content */}
             <div
-              className="prose prose-lg max-w-none text-foreground prose-headings:text-primary prose-headings:font-serif prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-a:text-primary"
+              className="space-y-6 text-lg leading-relaxed text-foreground"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
@@ -95,13 +95,14 @@ const ArticleDetail = () => {
                 {article.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 bg-card/50 rounded-full text-sm text-foreground/70"
+                    className="px-3 py-1 bg-card/50 rounded-full text-base text-foreground/70"
                   >
                     #{tag}
                   </span>
                 ))}
               </div>
             )}
+
 
             {/* Author Box */}
             <div className="mt-10 bg-card/50 rounded-2xl p-6 flex items-start gap-4">
@@ -119,7 +120,7 @@ const ArticleDetail = () => {
                   <User className="w-4 h-4 text-muted-foreground" />
                   <span className="font-semibold text-foreground">{article.author.name}</span>
                 </div>
-                <p className="text-sm text-foreground/75">{article.author.bio}</p>
+                <p className="text-base text-foreground/75">{article.author.bio}</p>
               </div>
             </div>
           </div>
@@ -133,7 +134,7 @@ const ArticleDetail = () => {
             <h2 className="radial-tint font-serif text-2xl font-bold text-primary mb-8 py-3 text-center">
               Related Articles
             </h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="flex flex-wrap justify-center gap-8 [&>*]:w-full md:[&>*]:w-[calc((100%-4rem)/3)]">
               {relatedArticles.map((a) => (
                 <ArticleCard
                   key={a.id}

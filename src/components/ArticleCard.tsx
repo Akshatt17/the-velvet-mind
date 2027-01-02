@@ -24,17 +24,17 @@ const ArticleCard = ({ slug, title, category, excerpt, heroImage, readTime }: Ar
       </div>
       <div className="p-6">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold tracking-wider text-forest uppercase">
+          <span className="text-sm font-semibold tracking-wider text-forest uppercase">
             {category}
           </span>
           {readTime && (
-            <span className="text-xs text-muted-foreground">{readTime}</span>
+            <span className="shrink-0 pl-3 text-sm text-muted-foreground">{readTime}</span>
           )}
         </div>
         <h3 className="font-serif text-xl font-bold text-primary mt-2 mb-3 line-clamp-2">
           {title}
         </h3>
-        <p className="text-foreground/80 text-sm leading-relaxed mb-4 line-clamp-3">
+        <p className="text-foreground/80 text-base leading-relaxed mb-4 line-clamp-3">
           {excerpt}
         </p>
         <Link
