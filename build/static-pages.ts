@@ -129,8 +129,17 @@ export const staticPages = (): Plugin => {
       const render = (meta: PageMeta): string => template.replace(MARKER, () => headTags(meta));
 
       PAGES.forEach((meta) => {
-        if (meta.path === "/") index.source = render(meta);
-        else this.emitFile({ type: "asset", fileName: `${meta.path.slice(1)}.html`, source: render(meta) });
+        const source = render(meta);
+        if (meta.path === "/") {
+          index.source = source;
+          return;
+        }
+        // "/about" is served from the first file and "/about/" from the second,
+        // which would otherwise answer with a 404 status.
+        const name = meta.path.slice(1);
+        [`${name}.html`, `${name}/index.html`].forEach((fileName) =>
+          this.emitFile({ type: "asset", fileName, source }),
+        );
       });
       this.emitFile({ type: "asset", fileName: "404.html", source: render(NOT_FOUND) });
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
