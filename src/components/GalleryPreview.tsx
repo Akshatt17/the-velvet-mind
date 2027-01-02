@@ -17,11 +17,11 @@ import galleryImagesData from "@/data/galleryImages.json";
 
 const previewImages = galleryImagesData.images.slice(0, 3);
 
-/** One compact right-aligned media pane; the full gallery lives at /gallery. */
+/** One compact centred media pane; the full gallery lives at /gallery. */
 const GalleryPreview = () => {
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
-      <GlassPanel className="max-w-xl p-8 sm:p-10 md:ml-auto md:mr-[4%]">
+      <GlassPanel className="mx-auto max-w-xl p-8 sm:p-10">
         <motion.div variants={fadeInUp}>
           <h2 className="font-serif text-3xl font-bold text-primary sm:text-4xl">
             Gallery

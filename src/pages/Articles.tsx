@@ -168,12 +168,12 @@ const Articles = () => {
             <>
               <h2 className="sr-only">All articles</h2>
               {/* Results Count */}
-              <p className="text-sm text-muted-foreground mb-8">
+              <p className="text-base text-muted-foreground mb-8">
                 Showing {paginatedArticles.length} of {filteredAndSortedArticles.length} articles
               </p>
 
-              {/* Grid */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {/* Cards, with a part-filled last row centred */}
+              <div className="flex flex-wrap justify-center gap-8 mb-12 [&>*]:w-full md:[&>*]:w-[calc((100%-2rem)/2)] lg:[&>*]:w-[calc((100%-4rem)/3)]">
                 {paginatedArticles.map((article) => (
                   <ArticleCard
                     key={article.id}

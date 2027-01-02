@@ -44,9 +44,13 @@ const Header = () => {
       >
         Skip to content
       </button>
-      <div className="glass pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pl-5 pr-3 lg:h-16 lg:px-8">
-        {/* Logo */}
-        <Link to="/" className="flex items-center" aria-label="The Velvet Mind, home">
+      <div className="glass pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pl-2 pr-3 lg:h-16 lg:pl-3 lg:pr-8">
+        {/* Logo, on a velvet oval so the gold stands out from the pale bar */}
+        <Link
+          to="/"
+          className="flex h-12 w-20 items-center justify-center rounded-[50%] bg-deep-plum lg:h-14 lg:w-24"
+          aria-label="The Velvet Mind, home"
+        >
           <img src={logoMark} alt="" width={148} height={144} className="h-10 w-auto lg:h-12" />
         </Link>
 

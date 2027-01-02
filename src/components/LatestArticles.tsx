@@ -18,12 +18,12 @@ const articles = [...articlesData]
     link: `/articles/${a.slug}`,
   }));
 
-/** Right-aligned reading list; the settling brain keeps the left of the frame. */
+/** A slim centred reading list. */
 const LatestArticles = () => {
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
-      <div className="max-w-xl md:ml-auto md:mr-[4%]">
-        <motion.div variants={fadeInUp} className="radial-tint mb-8 py-4">
+      <div className="mx-auto max-w-xl">
+        <motion.div variants={fadeInUp} className="radial-tint mb-8 py-4 text-center">
           <h2 className="font-serif text-3xl font-bold text-primary sm:text-4xl">
             Latest Articles
           </h2>
@@ -47,13 +47,13 @@ const LatestArticles = () => {
                     />
                   </div>
                   <div className="p-5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-forest">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-forest">
                       {article.category}
                     </span>
                     <h3 className="mt-1 font-serif text-lg font-semibold leading-snug text-primary">
                       {article.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground/80">
+                    <p className="mt-2 line-clamp-2 text-base leading-relaxed text-foreground/80">
                       {article.description}
                     </p>
                   </div>
@@ -63,7 +63,7 @@ const LatestArticles = () => {
           ))}
         </div>
 
-        <motion.div variants={fadeInUp} className="mt-8 text-right">
+        <motion.div variants={fadeInUp} className="mt-8 text-center">
           <Link
             to="/articles"
             className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-primary transition-colors hover:text-berry"

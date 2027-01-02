@@ -27,10 +27,10 @@ const Tools = () => {
         </div>
       </section>
 
-      {/* Tools Grid */}
+      {/* Tools, with a part-filled last row centred */}
       <section className="section-padding">
         <div className="container-custom px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <div className="flex flex-wrap justify-center gap-8 mb-12 [&>*]:w-full md:[&>*]:w-[calc((100%-4rem)/3)]">
             {toolsData.tools.map((tool) => (
               <ToolCard
                 key={tool.id}
