@@ -3,9 +3,10 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import PageStage from "./components/PageStage";
+import PageTitle from "./components/PageTitle";
 import ReflectionScene from "./components/scene/ReflectionScene";
 import SmoothScrollProvider from "./providers/SmoothScrollProvider";
 import Index from "./pages/Index";
@@ -64,6 +65,7 @@ const Site = () => {
 
   return (
     <MotionConfig reducedMotion="user">
+      <PageTitle />
       <SmoothScrollProvider enabled={landing}>
         <ReflectionScene variant={landing ? "descent" : "ambient"}>
           <Header />
@@ -79,9 +81,9 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <HashRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Site />
-      </HashRouter>
+      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );

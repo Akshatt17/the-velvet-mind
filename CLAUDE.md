@@ -5,7 +5,7 @@ Context for any Claude working in this repo. For how the scene is wired, read [`
 ## What this is
 Website for **Dr. Niharika**, a psychiatrist, branded "The Velvet Mind" (formerly "Soulful Reflections"). Most visitors come from her established Instagram, so the site is meant to be **visually rich, polished, and calming — deliberately NOT minimal**. The audience includes anxious patients, so motion must stay **"alive but serene"**: slow easings (~1.5–3s), low-frequency movement, soft glow.
 
-Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (routes are `/#/...`).
+Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `BrowserRouter` with one prerendered HTML head per page (see "Page addresses").
 
 ## Commands
 - `npm run dev` — dev server on **port 8080**
@@ -17,6 +17,13 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 
 ### One scene, sliding pages
 `App.tsx` mounts the scene, the floating nav bar (`Header`) and `SmoothScrollProvider` **once** for the whole site; pages must never mount their own, or the background reloads on every page change. `src/components/PageStage.tsx` moves only the page content: nav bar pages slide in `src/lib/nav-items.ts` order, passing through the pages in between, and other pages crossfade. The rules for which pages mount during a move are in `src/lib/page-transition.ts`. Reduced motion swaps pages instantly.
+
+### Page addresses, sharing previews and search
+- **The site address is set only in `site.config.ts`.** Asset paths, routes, canonical links, `sitemap.xml`, `robots.txt` and share images all follow it.
+- `build/page-meta.ts` lists every page's title and description. **Add a new route there as well as in `App.tsx`**, or it opens with a 404 status and no preview. Articles, tools and videos are added from their data files.
+- `build/static-pages.ts` (a Vite plugin) writes one HTML file per page, because link previews do not run the app and GitHub Pages has no route fallback, plus `404.html`. Page content itself is still rendered in the browser.
+- Share images are 1200x630 in `public/share/`: `<article slug>.jpg`, else `default.jpg`.
+- `src/lib/legacy-links.ts` keeps old `/#/about` links working. Do not remove it; they may have been shared.
 
 ### Scene stack (react-three-fiber v8 — NOT v9, which needs React 19)
 - `src/components/scene/ReflectionScene.tsx` — fixed backdrop + reduced-motion / no-WebGL fallback (`.water-tint`); **lazy-loads** the canvas so three.js stays out of the eager bundle (keep it lazy). `vite.config.ts` adds a low-priority preload for that chunk.
@@ -46,7 +53,7 @@ The site was renamed **Soulful Reflections → The Velvet Mind**. Product surfac
 
 The word "reflection" *deliberately survives* where it means optical reflection or the ordinary English noun — do not rename these: `ReflectionScene.tsx`, `Reflected.tsx`, the `reflection-wobble` keyframe and `.reflection` CSS class, and the `reflection: string` field on assessment result bands. `src/data/media.json` also keeps its name; it holds media, not brand.
 
-The repo, the local folder, and the deploy paths were all renamed to `the-velvet-mind` on 2026-08-05. `vite.config.ts` `base` and `package.json` `homepage` must keep matching the GitHub repo name; a custom domain would change both to `/` (steps in README.md → Deployment).
+The repo, the local folder, and the deploy paths were all renamed to `the-velvet-mind` on 2026-08-05. The address in `site.config.ts` must keep matching the GitHub repo name until there is a custom domain (steps in README.md → Deployment).
 
 ## Conventions
 - Strict TypeScript; type every signature; prefer functional, pure code; keep diffs minimal and scoped.

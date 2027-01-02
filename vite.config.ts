@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { staticPages } from "./build/static-pages";
+import { SITE_BASE } from "./site.config";
 
 /**
  * Starts the 3D scene download alongside the main bundle instead of after it.
@@ -43,10 +45,9 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: Number(process.env.PORT) || 8080,
   },
-  plugins: [react(), preloadScene()],
-  // Project-site path on GitHub Pages; must match the repo name.
-  // On a custom domain this becomes "/" — see "Deployment" in README.md.
-  base: mode === "production" ? "/the-velvet-mind/" : "/",
+  plugins: [react(), preloadScene(), staticPages()],
+  // Follows the site address in site.config.ts.
+  base: mode === "production" ? SITE_BASE : "/",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
