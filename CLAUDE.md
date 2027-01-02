@@ -21,7 +21,7 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `BrowserRouter` w
 ### Page addresses, sharing previews and search
 - **The site address is set only in `site.config.ts`.** Asset paths, routes, canonical links, `sitemap.xml`, `robots.txt` and share images all follow it.
 - `build/page-meta.ts` lists every page's title and description. **Add a new route there as well as in `App.tsx`**, or it opens with a 404 status and no preview. Articles, tools and videos are added from their data files.
-- `build/static-pages.ts` (a Vite plugin) writes one HTML file per page, because link previews do not run the app and GitHub Pages has no route fallback, plus `404.html`. Page content itself is still rendered in the browser.
+- `build/static-pages.ts` (a Vite plugin) writes the HTML for each page (`about.html`, plus `about/index.html` for the address with a trailing slash), because link previews do not run the app and GitHub Pages has no route fallback, plus `404.html`. Page content itself is still rendered in the browser.
 - Share images are 1200x630 in `public/share/`: `<article slug>.jpg`, else `default.jpg`.
 - `src/lib/legacy-links.ts` keeps old `/#/about` links working. Do not remove it; they may have been shared.
 
