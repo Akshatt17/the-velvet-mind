@@ -69,10 +69,10 @@ const ResultsScreen = ({
 
       {/* Reflection */}
       <div className="glass-panel p-6 mb-6 text-left">
-        <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
+        <h2 className="font-semibold text-foreground mb-2 flex items-center gap-2">
           <Heart className="w-5 h-5 text-forest" />
           Reflection
-        </h3>
+        </h2>
         <p className="text-foreground/80 italic">{scoreInterpretation.reflection}</p>
       </div>
 
@@ -82,7 +82,7 @@ const ResultsScreen = ({
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-6 h-6 text-destructive flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-semibold text-foreground mb-2">Important Notice About Question 9</h3>
+              <h2 className="font-semibold text-foreground mb-2">Important Notice About Question 9</h2>
               <p className="text-sm text-foreground/75">
                 You indicated experiencing thoughts about harming yourself. Regardless of your total score, 
                 please seek help immediately. <strong>Your safety matters more than any number.</strong>
@@ -98,7 +98,7 @@ const ResultsScreen = ({
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-6 h-6 text-destructive flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-semibold text-foreground mb-2">{config.crisis.title}</h3>
+              <h2 className="font-semibold text-foreground mb-2">{config.crisis.title}</h2>
               <p className="text-sm text-foreground/80 mb-3">
                 {config.crisis.message}
               </p>
@@ -120,7 +120,7 @@ const ResultsScreen = ({
 
       {/* Gentle Reminder - shown in ALL results */}
       <div className="glass-panel border-primary/20 p-6 mb-6 text-left">
-        <h3 className="font-semibold text-foreground mb-2">A Gentle Reminder</h3>
+        <h2 className="font-semibold text-foreground mb-2">A Gentle Reminder</h2>
         <p className="text-foreground/80">
           {config.gentleReminder}
         </p>
@@ -128,7 +128,7 @@ const ResultsScreen = ({
 
       {/* Suggested Resources */}
       <div className="glass-panel p-6 mb-8 text-left">
-        <h3 className="font-semibold text-foreground mb-4">You May Find These Helpful</h3>
+        <h2 className="font-semibold text-foreground mb-4">You May Find These Helpful</h2>
         <div className="grid gap-3">
           <Link 
             to="/articles" 

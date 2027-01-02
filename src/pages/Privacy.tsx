@@ -118,7 +118,7 @@ const Privacy = () => (
               <div className="prose prose-lg max-w-none text-foreground/80">
                 <p>
                   If you have any questions about this policy or want to use your rights, please write to us through the{" "}
-                  <Link to="/contact" className="text-primary hover:underline">
+                  <Link to="/contact" className="text-primary underline underline-offset-4">
                     contact page
                   </Link>
                   .
@@ -127,7 +127,7 @@ const Privacy = () => (
             </div>
           </div>
 
-          <p className="text-sm text-foreground/60 mt-8 text-center">
+          <p className="text-sm text-foreground/75 mt-8 text-center">
             Last updated: December 2026
           </p>
         </div>

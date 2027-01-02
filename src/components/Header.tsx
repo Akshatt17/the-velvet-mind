@@ -5,6 +5,17 @@ import { NAV_ITEMS } from "@/lib/nav-items";
 import { NavLink } from "./NavLink";
 import logoMark from "@/assets/logo/velvet-mind-mark.webp";
 
+/** Moves keyboard focus past the nav bar, into the page on show. */
+const skipToContent = (): void => {
+  const main = Array.from(document.querySelectorAll("main")).find(
+    (el) => !el.closest("[inert]"),
+  );
+  if (!main) return;
+  main.tabIndex = -1;
+  main.style.outline = "none";
+  main.focus();
+};
+
 /**
  * Floating glass nav bar, mounted once in App above the sliding pages. Only the
  * bar and its menu take clicks; the space around them passes through to the page.
@@ -26,6 +37,13 @@ const Header = () => {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6 lg:top-4">
+      <button
+        type="button"
+        onClick={skipToContent}
+        className="glass-strong pointer-events-auto sr-only rounded-full px-5 py-2 text-sm font-medium text-primary focus:not-sr-only focus:absolute focus:left-6 focus:top-full focus:mt-2 focus:px-5 focus:py-2"
+      >
+        Skip to content
+      </button>
       <div className="glass pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pl-5 pr-3 lg:h-16 lg:px-8">
         {/* Logo */}
         <Link to="/" className="flex items-center" aria-label="The Velvet Mind, home">
@@ -33,7 +51,7 @@ const Header = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.label} to={item.href}>
               {item.label}
@@ -57,6 +75,7 @@ const Header = () => {
       {mobileMenuOpen && (
         <nav
           id="mobile-menu"
+          aria-label="Main"
           className="glass-strong pointer-events-auto mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-5xl animate-fade-in overflow-y-auto rounded-3xl p-3 lg:hidden"
         >
           {NAV_ITEMS.map((item) => (

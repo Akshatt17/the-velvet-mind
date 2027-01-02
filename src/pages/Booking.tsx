@@ -7,7 +7,7 @@ const Booking = () => (
   <PageLayout>
     {SITE_LINKS.booking ? (
       <section className="section-padding min-h-[60vh] flex items-center">
-        <div className="container-custom max-w-xl px-4"><BookingCard href={SITE_LINKS.booking} /></div>
+        <div className="container-custom max-w-xl px-4"><h1 className="sr-only">Book an Appointment</h1><BookingCard href={SITE_LINKS.booking} /></div>
       </section>
     ) : (
     <section className="section-padding min-h-[60vh] flex items-center">

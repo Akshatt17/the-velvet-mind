@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import ImageCard from "./ImageCard";
 import ImageViewer from "./ImageViewer";
 import { GalleryImage } from "@/types/galleryImage";
@@ -23,12 +23,20 @@ const ImageGallery = ({
   const selectedImage =
     selectedIndex !== null ? images[selectedIndex] : null;
 
+  // The dialog has no trigger of its own, so remember what to return focus to.
+  const opener = useRef<Element | null>(null);
+
   const handleOpen = useCallback((index: number) => {
+    opener.current = document.activeElement;
     setSelectedIndex(index);
   }, []);
 
   const handleClose = useCallback(() => {
     setSelectedIndex(null);
+  }, []);
+
+  const handleClosed = useCallback(() => {
+    if (opener.current instanceof HTMLElement) opener.current.focus();
   }, []);
 
   const handlePrevious = useCallback(() => {
@@ -66,6 +74,7 @@ const ImageGallery = ({
         image={selectedImage}
         isOpen={selectedIndex !== null}
         onClose={handleClose}
+        onClosed={handleClosed}
         onPrevious={handlePrevious}
         onNext={handleNext}
         hasPrevious={selectedIndex !== null && selectedIndex > 0}

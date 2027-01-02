@@ -154,9 +154,9 @@ const ArticleDetail = () => {
       <section className="section-padding">
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <div className="radial-tint max-w-2xl mx-auto text-center py-6">
-            <h3 className="font-serif text-2xl font-bold text-primary mb-4">
+            <h2 className="font-serif text-2xl font-bold text-primary mb-4">
               Ready to Explore Yourself Further?
-            </h3>
+            </h2>
             <p className="text-foreground/80 mb-6">
               Our self-assessment tools can help you gain deeper insights into your emotional patterns and well-being.
             </p>

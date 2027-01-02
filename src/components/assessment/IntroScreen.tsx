@@ -37,7 +37,7 @@ const IntroScreen = ({ config, onStart }: IntroScreenProps) => {
 
       {/* How to answer */}
       <div className="glass-panel p-6 mb-8 text-left">
-        <h3 className="font-semibold text-foreground mb-3">How to Answer</h3>
+        <h2 className="font-semibold text-foreground mb-3">How to Answer</h2>
         {intro.howToAnswer.prompt && (
           <p className="text-foreground/80 mb-3">
             {intro.howToAnswer.prompt}
@@ -55,7 +55,7 @@ const IntroScreen = ({ config, onStart }: IntroScreenProps) => {
 
       {/* Response options legend */}
       <div className="glass-panel p-6 mb-8">
-        <h3 className="font-semibold text-foreground mb-4">Response Options</h3>
+        <h2 className="font-semibold text-foreground mb-4">Response Options</h2>
         <div className={`grid grid-cols-2 ${responseLabels.length <= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-5'} gap-3`}>
           {responseLabels.map((option) => (
             <div key={option.value} className="text-center p-3 bg-card/50 rounded-xl">
@@ -68,7 +68,7 @@ const IntroScreen = ({ config, onStart }: IntroScreenProps) => {
 
       {/* Before you begin */}
       <div className="glass-panel p-6 mb-8 text-left">
-        <h3 className="font-semibold text-foreground mb-3">Before You Begin</h3>
+        <h2 className="font-semibold text-foreground mb-3">Before You Begin</h2>
         <ul className="space-y-3">
           <li className="flex items-start gap-3 text-foreground/80">
             <span className="w-5 h-5 bg-sage/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">

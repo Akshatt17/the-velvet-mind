@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useLayoutEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
@@ -76,6 +76,17 @@ const AssessmentFlow = ({ config }: AssessmentFlowProps) => {
     return flaggedAnswer !== undefined && flaggedAnswer > 0;
   }, [answers, config.crisis.flaggedQuestionIndex]);
 
+  // Each step starts at its top. Without this, results opened at the bottom,
+  // below the score and any crisis notice.
+  const content = useRef<HTMLDivElement>(null);
+  const shownScreen = useRef<Screen>(screen);
+  useLayoutEffect(() => {
+    if (shownScreen.current === screen) return;
+    shownScreen.current = screen;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    content.current?.focus({ preventScroll: true });
+  }, [screen]);
+
   // Handlers
   const handleStart = () => setScreen("quiz");
 
@@ -100,7 +111,7 @@ const AssessmentFlow = ({ config }: AssessmentFlowProps) => {
     <PageLayout>
       <section className="section-padding min-h-[70vh]">
         <div className="container-custom px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
+          <div ref={content} tabIndex={-1} className="max-w-3xl mx-auto focus:outline-none">
             {/* Back Link */}
             <Link
               to="/tools"

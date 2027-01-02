@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import PageStage from "./components/PageStage";
+import PageTitle from "./components/PageTitle";
 import ReflectionScene from "./components/scene/ReflectionScene";
 import { afterLoad, lazyPage } from "./lib/lazy-page";
 import SmoothScrollProvider from "./providers/SmoothScrollProvider";
@@ -82,6 +83,7 @@ const Site = () => {
 
   return (
     <MotionConfig reducedMotion="user">
+      <PageTitle />
       <SmoothScrollProvider enabled={landing}>
         <ReflectionScene variant={landing ? "descent" : "ambient"}>
           <Header />
@@ -93,9 +95,9 @@ const Site = () => {
 };
 
 const App = () => (
-  <HashRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Site />
-  </HashRouter>
+  </BrowserRouter>
 );
 
 export default App;
