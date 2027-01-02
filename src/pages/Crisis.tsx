@@ -34,7 +34,7 @@ const Crisis = () => (
             </p>
             <a
               href={EMERGENCY.href}
-              className="inline-flex items-center gap-2 bg-destructive text-destructive-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:bg-destructive/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-berry text-primary-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:bg-berry/90 transition-colors"
             >
               <Phone className="w-6 h-6" />
               {EMERGENCY.label}

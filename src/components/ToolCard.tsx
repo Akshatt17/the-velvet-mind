@@ -49,10 +49,10 @@ const ToolCard = ({ id, title, description, icon, duration, ctaText = "Start Ass
       <div className="w-14 h-14 bg-sage/25 rounded-full flex items-center justify-center mb-6">
         <IconComponent className="w-7 h-7 text-forest" />
       </div>
-      <h3 className="font-serif text-xl font-bold text-primary mb-3">{title}</h3>
+      <h2 className="font-serif text-xl font-bold text-primary mb-3">{title}</h2>
       <p className="text-foreground/80 leading-relaxed mb-4">{description}</p>
       {duration && (
-        <div className="flex items-center gap-1.5 text-sm text-foreground/60 mb-5">
+        <div className="flex items-center gap-1.5 text-sm text-foreground/75 mb-5">
           <Clock className="w-4 h-4" />
           <span>{duration}</span>
         </div>

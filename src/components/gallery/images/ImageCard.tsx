@@ -17,9 +17,8 @@ const ImageCard = ({
 
   return (
     <div
-      onClick={onClick}
       className={cn(
-        "glass-panel glass-panel-hover group cursor-pointer overflow-hidden",
+        "glass-panel glass-panel-hover group relative overflow-hidden",
         className
       )}
     >
@@ -27,7 +26,7 @@ const ImageCard = ({
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={imageSrc}
-          alt={image.title}
+          alt=""
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
@@ -40,9 +39,16 @@ const ImageCard = ({
 
       {/* Content */}
       <div className="p-4">
-        <h4 className="font-serif font-semibold text-foreground mb-2 line-clamp-1">
-          {image.title}
-        </h4>
+        <h3 className="font-serif font-semibold text-foreground mb-2">
+          {/* Stretched over the whole card, so the keyboard can open it too. */}
+          <button
+            type="button"
+            onClick={onClick}
+            className="w-full truncate text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-primary"
+          >
+            {image.title}
+          </button>
+        </h3>
         <p className="text-sm text-foreground/75 line-clamp-2">
           {image.description}
         </p>

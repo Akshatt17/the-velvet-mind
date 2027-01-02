@@ -27,18 +27,18 @@ const Footer = () => {
         <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
           {/* Brand Column */}
           <div>
-            <h3 className="mb-3 font-serif text-2xl font-semibold text-foreground">
+            <h2 className="mb-3 font-serif text-2xl font-semibold text-foreground">
               The Velvet Mind
-            </h3>
+            </h2>
             <p className="text-sm leading-relaxed text-foreground/75">
               A sanctuary for healing, reflection, and personal growth.
               Supporting your journey toward inner peace and transformation.
             </p>
             {socialLinks.length > 0 && (
               <div className="mt-6">
-                <h4 className="mb-3 font-serif text-base font-semibold text-foreground">
+                <h3 className="mb-3 font-serif text-base font-semibold text-foreground">
                   Connect With Us
-                </h4>
+                </h3>
                 <div className="flex gap-3">
                   {socialLinks.map((social) => (
                     <a
@@ -59,10 +59,10 @@ const Footer = () => {
 
           {/* Links Column */}
           <div>
-            <h4 className="mb-3 font-serif text-base font-semibold text-foreground">
+            <h3 className="mb-3 font-serif text-base font-semibold text-foreground">
               Quick Links
-            </h4>
-            <nav className="grid grid-cols-2 gap-x-6 gap-y-2">
+            </h3>
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-2">
               {footerLinks.map((link) => (
                 <Link
                   key={link.label}
@@ -89,7 +89,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright */}
-        <p className="mt-6 text-center text-xs text-foreground/50">
+        <p className="mt-6 text-center text-xs text-foreground/75">
           © {new Date().getFullYear()} The Velvet Mind. All rights reserved.
           <br />
           Website by{" "}

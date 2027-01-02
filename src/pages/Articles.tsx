@@ -102,6 +102,7 @@ const Articles = () => {
                 <button
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
+                  aria-pressed={selectedCategory === cat}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     selectedCategory === cat
                       ? "bg-primary text-primary-foreground"
@@ -119,7 +120,8 @@ const Articles = () => {
               <div className="relative flex-1 lg:w-64">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  type="text"
+                  type="search"
+                  aria-label="Search articles"
                   placeholder="Search articles..."
                   value={searchQuery}
                   onChange={handleSearchChange}
@@ -129,7 +131,7 @@ const Articles = () => {
 
               {/* Sort Dropdown */}
               <Select value={sortBy} onValueChange={handleSortChange}>
-                <SelectTrigger className="w-36 bg-card/60 border-border/60">
+                <SelectTrigger aria-label="Sort articles" className="w-36 bg-card/60 border-border/60">
                   <SlidersHorizontal className="h-4 w-4 mr-2" />
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
@@ -164,6 +166,7 @@ const Articles = () => {
             </div>
           ) : (
             <>
+              <h2 className="sr-only">All articles</h2>
               {/* Results Count */}
               <p className="text-sm text-muted-foreground mb-8">
                 Showing {paginatedArticles.length} of {filteredAndSortedArticles.length} articles

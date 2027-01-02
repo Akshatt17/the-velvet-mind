@@ -106,7 +106,7 @@ const Disclaimer = () => (
             </div>
           </div>
 
-          <p className="text-sm text-foreground/60 mt-8 text-center">
+          <p className="text-sm text-foreground/75 mt-8 text-center">
             Last updated: December 2024
           </p>
         </div>

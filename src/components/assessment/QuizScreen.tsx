@@ -83,9 +83,9 @@ const QuizScreen = ({
             <div key={index}>
               {question.sectionLabel && (
                 <div className="pt-4 pb-2 first:pt-0">
-                  <h4 className="font-semibold text-foreground text-sm uppercase tracking-wide text-primary">
+                  <h2 className="font-semibold text-foreground text-sm uppercase tracking-wide text-primary">
                     {question.sectionLabel}
-                  </h4>
+                  </h2>
                 </div>
               )}
               <QuestionRow
@@ -94,6 +94,7 @@ const QuizScreen = ({
                 selectedValue={answers[index] ?? null}
                 onSelect={(value) => onSelect(index, value)}
                 options={options}
+                optionNames={suppressGlobalLegend || question.options ? undefined : responseLabels}
                 isPositiveItem={question.isPositive}
                 isHighlighted={isLastQuestionHighlighted}
                 highlightType="warning"

@@ -31,6 +31,8 @@ interface ImageViewerProps {
   image: GalleryImage | null;
   isOpen: boolean;
   onClose: () => void;
+  /** Runs once the dialog has gone and focus can move back to the page. */
+  onClosed: () => void;
   onPrevious: () => void;
   onNext: () => void;
   hasPrevious: boolean;
@@ -41,6 +43,7 @@ const ImageViewer = ({
   image,
   isOpen,
   onClose,
+  onClosed,
   onPrevious,
   onNext,
   hasPrevious,
@@ -63,6 +66,10 @@ const ImageViewer = ({
       <DialogContent
         className="max-w-4xl w-[95vw] h-[90vh] p-0 gap-0 overflow-hidden flex flex-col"
         onKeyDown={handleKeyDown}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          onClosed();
+        }}
       >
         <DialogHeader className="sr-only">
           <DialogTitle>{image.title}</DialogTitle>
