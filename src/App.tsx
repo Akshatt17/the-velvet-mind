@@ -94,8 +94,10 @@ const Site = () => {
   );
 };
 
+// Page changes render at once rather than as React transitions, so PageStage
+// starts each slide right away even while the scene is busy.
 const App = () => (
-  <BrowserRouter basename={import.meta.env.BASE_URL}>
+  <BrowserRouter basename={import.meta.env.BASE_URL} useTransitions={false}>
     <Site />
   </BrowserRouter>
 );
