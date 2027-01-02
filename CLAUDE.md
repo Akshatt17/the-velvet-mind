@@ -13,10 +13,13 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 - `npm run lint` — ESLint
 
 ## The landing page ("Descent & Metamorphosis")
-`src/pages/Index.tsx` renders DOM content over a **full-screen, scroll-scrubbed react-three-fiber "pond descent" scene** fixed behind everything (`z-0`; content is `z-10`). A single normalized scroll-progress value (0→1) drives a camera descending into a pond; **pista-green + rose petals** and warm light motes drift perpetually; soft bloom / vignette / DoF post-processing. When it is switched on, the particle centerpiece travels upper-right → lower-left through the descent. `ReflectionScene` takes `variant`: `"descent"` (landing) or `"ambient"` (all other pages via `PageLayout` — same water/petals/motes, camera at the surface, no centre object).
+`src/pages/Index.tsx` renders DOM content over a **full-screen, scroll-scrubbed react-three-fiber "pond descent" scene** fixed behind everything (`z-0`; content is `z-10`). A single normalized scroll-progress value (0→1) drives a camera descending into a pond; **pista-green + rose petals** and warm light motes drift perpetually; soft bloom / vignette / DoF post-processing. When it is switched on, the particle centerpiece travels upper-right → lower-left through the descent. `ReflectionScene` takes `variant`: `"descent"` (landing) or `"ambient"` (all other pages — same water/petals/motes, camera at the surface, no centre object).
+
+### One scene, sliding pages
+`App.tsx` mounts the scene, the floating nav bar (`Header`) and `SmoothScrollProvider` **once** for the whole site; pages must never mount their own, or the background reloads on every page change. `src/components/PageStage.tsx` moves only the page content: nav bar pages slide in `src/lib/nav-items.ts` order, passing through the pages in between, and other pages crossfade. The rules for which pages mount during a move are in `src/lib/page-transition.ts`. Reduced motion swaps pages instantly.
 
 ### Scene stack (react-three-fiber v8 — NOT v9, which needs React 19)
-- `src/components/scene/ReflectionScene.tsx` — fixed backdrop + reduced-motion / no-WebGL fallback (`.water-tint`); **lazy-loads** the canvas so three.js stays off other routes (keep it lazy).
+- `src/components/scene/ReflectionScene.tsx` — fixed backdrop + reduced-motion / no-WebGL fallback (`.water-tint`); **lazy-loads** the canvas so three.js stays out of the eager bundle (keep it lazy). `vite.config.ts` adds a low-priority preload for that chunk.
 - `src/components/scene/SceneCanvas.tsx` — the `<Canvas linear flat>` + all scene objects. No lights: every material is a custom shader.
 - `src/components/scene/CameraRig.tsx` — damped descent, `CAMERA_START [0,2.5,6]` → `CAMERA_END [0,-3.5,4]`.
 - `src/components/scene/Centerpiece.tsx` + `src/lib/scene/{beats,morph-targets,centerpiece-shader}.ts` — particle system morphing through 6 beats (dewdrop→release→bud→bloom→scatter→settle); `stageProgressFromP(p)` maps 0..1→stage 0..5; `dropOffsetFromP(p, t)` is the travel path. Landing only, **currently commented out**.
@@ -25,7 +28,7 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 - **Dev handles** (`import.meta.env.DEV` only) for verifying in the browser: `window.__sceneDebug` `{cameraY, progress}`, `window.__morphDebug` `{stage, beat}`, `window.__forceStage` (force a stage 0..5), `window.__sceneSnap` (make scene damping instant), `window.__lenis` (scripted scroll). To inspect the scene unobstructed, temporarily hide the `z-10` content layer.
 
 ### DOM content
-`Index.tsx` → `Header`, `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
+`Index.tsx` → `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
 
 ## Current status
 - The redesign is **finished, merged and deployed**: glass panels on every page, the scene site-wide, and the rename.
@@ -35,7 +38,7 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 
 ## Hard constraints (do not break)
 - **Do NOT change the background scene's look** — the water shader + tints (`src/lib/scene/water-surface-shader.ts`, `SURFACE_TINT`/`DEEP_TINT`, `WaterSurface.tsx`), the `<Canvas linear flat>` colour pipeline, the pista-green petals, the bloom/glow, and the mote drift are all approved and liked.
-- Keep `prefers-reduced-motion` working (page is wrapped in `<MotionConfig reducedMotion="user">`) and the no-WebGL `.water-tint` fallback intact.
+- Keep `prefers-reduced-motion` working (the site is wrapped in `<MotionConfig reducedMotion="user">`) and the no-WebGL `.water-tint` fallback intact.
 - Keep three.js **lazy-loaded** in the `SceneCanvas` chunk — it now renders on all routes (ambient variant) but must never enter the eager bundle.
 
 ## Naming (post-rename)

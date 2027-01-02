@@ -1,4 +1,3 @@
-import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ReflectionSection from "@/components/ReflectionSection";
 import AssessmentTools from "@/components/AssessmentTools";
@@ -8,8 +7,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
-      <Header />
+    <div className="min-h-screen pt-20 lg:pt-24">
       <main>
         <HeroSection />
         <ReflectionSection />
