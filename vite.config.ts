@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { imagetools } from "vite-imagetools";
 import path from "path";
 import { securityPolicy } from "./security-policy";
 
@@ -38,13 +39,43 @@ const preloadScene = (): Plugin => {
   };
 };
 
+/** Fetches the two site fonts with the page instead of after the stylesheet. */
+const preloadFonts = (): Plugin => {
+  let base = "/";
+
+  return {
+    name: "preload-fonts",
+    apply: "build",
+    configResolved: (config) => {
+      base = config.base;
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler: (_html, { bundle }) =>
+        Object.keys(bundle ?? {})
+          .filter((fileName) => fileName.endsWith(".woff2"))
+          .map((fileName) => ({
+            tag: "link",
+            attrs: {
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              crossorigin: true,
+              href: `${base}${fileName}`,
+            },
+            injectTo: "head" as const,
+          })),
+    },
+  };
+};
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: Number(process.env.PORT) || 8080,
   },
-  plugins: [react(), preloadScene(), securityPolicy()],
+  plugins: [react(), imagetools(), preloadFonts(), preloadScene(), securityPolicy()],
   // Project-site path on GitHub Pages; must match the repo name.
   // On a custom domain this becomes "/" — see "Deployment" in README.md.
   base: mode === "production" ? "/the-velvet-mind/" : "/",

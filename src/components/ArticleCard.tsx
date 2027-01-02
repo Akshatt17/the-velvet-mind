@@ -15,7 +15,8 @@ const ArticleCard = ({ slug, title, category, excerpt, heroImage, readTime }: Ar
     <article className="glass-panel glass-panel-hover overflow-hidden group">
       <div className="aspect-[4/3] overflow-hidden">
         <img
-          src={resolveArticleImage(heroImage)}
+          {...resolveArticleImage(heroImage)}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
           alt={title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"

@@ -1,33 +1,50 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import PageStage from "./components/PageStage";
 import ReflectionScene from "./components/scene/ReflectionScene";
+import { afterLoad, lazyPage } from "./lib/lazy-page";
 import SmoothScrollProvider from "./providers/SmoothScrollProvider";
 import Index from "./pages/Index";
-import IndexOld from "./pages/IndexOld";
 import About from "./pages/About";
 import Articles from "./pages/Articles";
 import ArticleDetail from "./pages/ArticleDetail";
 import Tools from "./pages/Tools";
-import ToolAssessment from "./pages/ToolAssessment";
-import Gallery from "./pages/Gallery";
-// Audio pieces are temporarily removed from the site (kept for later):
-// import AudioDetail from "./pages/AudioDetail";
-import VideoDetail from "./pages/VideoDetail";
 import Resources from "./pages/Resources";
 import Contact from "./pages/Contact";
-import Privacy from "./pages/Privacy";
-import Disclaimer from "./pages/Disclaimer";
 import Crisis from "./pages/Crisis";
-import Booking from "./pages/Booking";
-import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+// Pages people open straight from a link ship in the main bundle, and so does
+// Crisis, which must open even if the connection drops. The heavy or rarely
+// opened ones download once the first page is up.
+const ToolAssessment = lazyPage(() => import("./pages/ToolAssessment"));
+const Gallery = lazyPage(() => import("./pages/Gallery"));
+const VideoDetail = lazyPage(() => import("./pages/VideoDetail"));
+const Privacy = lazyPage(() => import("./pages/Privacy"));
+const Disclaimer = lazyPage(() => import("./pages/Disclaimer"));
+const Booking = lazyPage(() => import("./pages/Booking"));
+const NotFound = lazyPage(() => import("./pages/NotFound"));
+// Audio pieces are temporarily removed from the site (kept for later):
+// const AudioDetail = lazyPage(() => import("./pages/AudioDetail"));
+const IndexOld = lazyPage(() => import("./pages/IndexOld"));
+
+/** Everything a visitor can reach by link; the old landing page is not. */
+const PRELOADED_PAGES = [
+  ToolAssessment,
+  Gallery,
+  VideoDetail,
+  Privacy,
+  Disclaimer,
+  Booking,
+  NotFound,
+];
+
+const PRELOAD_DELAY_MS = 2000;
+
+const preloadPages = (): void =>
+  // A failed preload is harmless: the page is requested again when opened.
+  PRELOADED_PAGES.forEach((page) => page.preload().catch(() => undefined));
 
 const PageRoutes = ({ path }: { path: string }) => (
   <Routes location={path}>
@@ -60,6 +77,7 @@ const LANDING_PATHS: readonly string[] = ["/", "/new-landing"];
  * PageStage moves the page content over them, so the background never reloads.
  */
 const Site = () => {
+  useEffect(() => afterLoad(preloadPages, PRELOAD_DELAY_MS), []);
   const landing = LANDING_PATHS.includes(useLocation().pathname);
 
   return (
@@ -75,15 +93,9 @@ const Site = () => {
 };
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <HashRouter>
-        <Site />
-      </HashRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <HashRouter>
+    <Site />
+  </HashRouter>
 );
 
 export default App;

@@ -46,7 +46,8 @@ const ArticleDetail = () => {
           </Link>
           <div className="aspect-[21/9] rounded-2xl overflow-hidden shadow-elevated">
             <img
-              src={resolveArticleImage(article.heroImage)}
+              {...resolveArticleImage(article.heroImage)}
+              sizes="(min-width: 1400px) 1400px, 100vw"
               alt={article.title}
               className="w-full h-full object-cover"
             />
@@ -106,7 +107,9 @@ const ArticleDetail = () => {
             <div className="mt-10 bg-card/50 rounded-2xl p-6 flex items-start gap-4">
               <div className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
                 <img
-                  src={resolveAuthorAvatar(article.author.avatar)}
+                  {...resolveAuthorAvatar(article.author.avatar)}
+                  sizes="64px"
+                  loading="lazy"
                   alt={article.author.name}
                   className="w-full h-full object-cover"
                 />

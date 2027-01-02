@@ -16,8 +16,8 @@ const connectSources = CONTACT_ENDPOINT
 const POLICY = [
   "default-src 'none'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: https://img.youtube.com",
   "media-src 'self'",
   "frame-src https://www.youtube-nocookie.com",
