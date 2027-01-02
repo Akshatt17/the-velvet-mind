@@ -39,7 +39,9 @@ const LatestArticles = () => {
                 <Link to={article.link} className="flex items-stretch gap-0">
                   <div className="h-auto w-28 flex-shrink-0 overflow-hidden sm:w-36">
                     <img
-                      src={article.image}
+                      {...article.image}
+                      sizes="240px"
+                      loading="lazy"
                       alt={article.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

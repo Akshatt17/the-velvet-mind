@@ -68,7 +68,6 @@ const Privacy = () => (
                 <ul className="space-y-2">
                   <li>GitHub hosts the site and may log visitors' IP addresses for security</li>
                   <li>Google delivers contact form messages to our mailbox</li>
-                  <li>Google Fonts supplies the site's lettering, so your browser contacts Google when a page loads</li>
                 </ul>
               </div>
             </div>

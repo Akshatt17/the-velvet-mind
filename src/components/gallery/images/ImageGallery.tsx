@@ -65,6 +65,7 @@ const ImageGallery = ({
             key={image.id}
             image={image}
             onClick={() => handleOpen(index)}
+            eager={index < columns}
           />
         ))}
       </div>

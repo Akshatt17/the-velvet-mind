@@ -19,5 +19,5 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "site.config.ts", "build"]
+  "include": ["vite.config.ts", "security-policy.ts", "site.config.ts", "build"]
 }

@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import drNiharika from "@/assets/dr-niharika-bhaskar.jpg";
 import GlassPanel from "@/components/landing/GlassPanel";
+import { drNiharika } from "@/lib/founder-image";
 import { fadeInUp } from "@/lib/motion-variants";
 
 /** Compact founder pane, kept left so the scene stays open on the right. */
@@ -30,7 +30,9 @@ const AboutFounder = () => (
       >
         <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-card/80">
           <img
-            src={drNiharika}
+            {...drNiharika}
+            sizes="96px"
+            loading="lazy"
             alt="Dr. Niharika Bhaskar"
             className="h-full w-full object-cover"
           />

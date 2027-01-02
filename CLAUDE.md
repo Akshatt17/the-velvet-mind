@@ -37,6 +37,11 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `BrowserRouter` w
 ### DOM content
 `Index.tsx` → `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
 
+### Loading speed
+- **Pages:** the main bundle holds the pages people open straight from a link, plus Crisis. Give a new page `lazyPage(...)` in `App.tsx`, and a place in `PRELOADED_PAGES` so it is ready before a slide reaches it, only if it is heavy or rarely opened.
+- **Images:** drop originals (1200px wide is enough) into `src/assets/articles` or `src/assets/gallery`; the build makes smaller WebP sizes (`src/lib/responsive-image.ts`). Spread the resolved image onto the `img` and give it `sizes`.
+- **Fonts:** self-hosted from `@fontsource-variable`, declared in `src/index.css`. Do not load them from Google.
+
 ## Current status
 - The redesign is **finished, merged and deployed**: glass panels on every page, the scene site-wide, and the rename.
 - The **brain-flower model was removed**, and the morphing petal centerpiece is **commented out** in `SceneCanvas.tsx` until a later redesign.
@@ -46,6 +51,7 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `BrowserRouter` w
 ## Hard constraints (do not break)
 - **Do NOT change the background scene's look** — the water shader + tints (`src/lib/scene/water-surface-shader.ts`, `SURFACE_TINT`/`DEEP_TINT`, `WaterSurface.tsx`), the `<Canvas linear flat>` colour pipeline, the pista-green petals, the bloom/glow, and the mote drift are all approved and liked.
 - Keep `prefers-reduced-motion` working (the site is wrapped in `<MotionConfig reducedMotion="user">`) and the no-WebGL `.water-tint` fallback intact.
+- Production builds carry a Content Security Policy (`security-policy.ts`). It blocks inline scripts and any host it does not list, and it is off in `npm run dev`, so check new embeds, fonts, scripts or requests with `npm run build` + `npm run preview`.
 - Keep three.js **lazy-loaded** in the `SceneCanvas` chunk — it now renders on all routes (ambient variant) but must never enter the eager bundle.
 
 ## Naming (post-rename)

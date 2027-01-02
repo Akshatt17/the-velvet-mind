@@ -2,7 +2,7 @@ import PageLayout from "@/components/PageLayout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Heart, Sparkles, Eye, GraduationCap, Award, Briefcase } from "lucide-react";
-import drNiharika from "@/assets/dr-niharika-bhaskar.jpg";
+import { drNiharika } from "@/lib/founder-image";
 const About = () => {
   return <PageLayout>
       {/* Hero Section */}
@@ -139,7 +139,7 @@ const About = () => {
             {/* Left - Photo */}
             <div className="relative animate-scale-in">
               <div className="glass-panel overflow-hidden p-2">
-                <img src={drNiharika} alt="Dr. Niharika Bhaskar" className="w-full h-auto object-cover aspect-[4/5] rounded-xl" />
+                <img {...drNiharika} sizes="(min-width: 1024px) 50vw, 100vw" alt="Dr. Niharika Bhaskar" className="w-full h-auto object-cover aspect-[4/5] rounded-xl" />
               </div>
             </div>
 

@@ -8,24 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { GalleryImage } from "@/types/galleryImage";
-
-// Import all image images
-import insomniaImg from "@/assets/gallery/insomnia-disorder.jpg";
-import bddImg from "@/assets/gallery/body-dysmorphic-disorder.jpg";
-import bipolarImg from "@/assets/gallery/bipolar-disorder.jpg";
-import ptsdImg from "@/assets/gallery/ptsd.jpg";
-import anxietyImg from "@/assets/gallery/anxiety-disorders.jpg";
-import ocdImg from "@/assets/gallery/ocd.jpg";
-
-// Map image paths to imports
-const imageMap: Record<string, string> = {
-  "insomnia-disorder.jpg": insomniaImg,
-  "body-dysmorphic-disorder.jpg": bddImg,
-  "bipolar-disorder.jpg": bipolarImg,
-  "ptsd.jpg": ptsdImg,
-  "anxiety-disorders.jpg": anxietyImg,
-  "ocd.jpg": ocdImg,
-};
+import { resolveGalleryImage } from "@/lib/gallery-images";
 
 interface ImageViewerProps {
   image: GalleryImage | null;
@@ -50,8 +33,6 @@ const ImageViewer = ({
   hasNext,
 }: ImageViewerProps) => {
   if (!image) return null;
-
-  const imageSrc = imageMap[image.imagePath] || "";
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft" && hasPrevious) {
@@ -82,7 +63,8 @@ const ImageViewer = ({
             <div className="relative bg-gradient-to-br from-primary/5 via-sage/10 to-accent/5">
               <div className="relative">
                 <img
-                  src={imageSrc}
+                  {...resolveGalleryImage(image.imagePath)}
+                  sizes="(min-width: 944px) 896px, 95vw"
                   alt={image.title}
                   className="w-full max-h-[45vh] object-contain"
                 />

@@ -40,7 +40,8 @@ const GalleryPreview = () => {
             >
               <div className="aspect-square overflow-hidden rounded-xl">
                 <img
-                  src={resolveGalleryImage(image.imagePath)}
+                  {...resolveGalleryImage(image.imagePath)}
+                  sizes="200px"
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
