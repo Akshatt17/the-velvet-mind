@@ -3,6 +3,7 @@ import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { imagetools } from "vite-imagetools";
 import path from "path";
+import { securityPolicy } from "./security-policy";
 
 /**
  * Starts the 3D scene download alongside the main bundle instead of after it.
@@ -74,7 +75,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: Number(process.env.PORT) || 8080,
   },
-  plugins: [react(), imagetools(), preloadFonts(), preloadScene()],
+  plugins: [react(), imagetools(), preloadFonts(), preloadScene(), securityPolicy()],
   // Project-site path on GitHub Pages; must match the repo name.
   // On a custom domain this becomes "/" — see "Deployment" in README.md.
   base: mode === "production" ? "/the-velvet-mind/" : "/",
