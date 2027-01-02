@@ -1,9 +1,10 @@
 /**
  * Google Apps Script web app that emails messages to the clinic's mailbox.
- * Empty until it is deployed; the contact page shows a notice meanwhile.
+ * If this is emptied, the contact page shows a notice instead of the form.
  * Setup: docs/contact/README.md
  */
-export const CONTACT_ENDPOINT: string = "";
+export const CONTACT_ENDPOINT: string =
+  "https://script.google.com/macros/s/AKfycby2wnFAJ9sbOGRZGEVvWd5AMDlEH5QMiVqCu-EAvbCjuu79GaaE2tpKnQNmF1HRh9GasQ/exec";
 
 export interface ContactMessage {
   name: string;
