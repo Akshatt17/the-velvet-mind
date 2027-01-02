@@ -100,11 +100,9 @@ Playfair Display (serif, display) + Inter (body). Both already loaded.
 
 - **Compact panels, open scene.** Panels are `max-w-md`–`max-w-2xl`, never
   `max-w-7xl`. At any scroll position most of the viewport should show scene.
-- **Asymmetry from `md:` up.** Sections alternate sides so content and scene
-  share the screen: lean left with `md:ml-[4%]`, lean right with
-  `md:ml-auto md:mr-[4%]`. On the landing, side choice follows the centerpiece
-  (it travels right → centre → rests left, so early sections lean left, late
-  sections lean right). Below `md`, everything stacks full-width.
+- **Centred.** Sections sit in the middle of the page (`mx-auto`), with the
+  scene open equally on both sides and nothing else added there. Headings
+  outside a panel are centred too; text inside panels stays left-aligned.
 - Section wrapper spacing: `px-4 py-16 sm:px-6 lg:px-16 lg:py-24` — generous
   vertical gaps are intentional; the scene breathes between panels.
 - Lists of items = stacked slim horizontal cards (icon or thumbnail left, text
@@ -136,7 +134,7 @@ framer-motion only; the site root is wrapped in
 1. The page already sits in `PageLayout` → the ambient scene is behind it.
 2. Remove opaque section backgrounds (`bg-muted`, `bg-card`, `bg-background`).
 3. Re-house each section's content in a `GlassPanel` (or `GlassPanel hover`
-   cards) sized `max-w-md`–`2xl`, alternating `md:` left/right leans.
+   cards) sized `max-w-md`–`2xl`, centred.
 4. Headings outside panels get `style={radialTint}`.
 5. Apply the typography table (§4) — body text moves from `text-muted-foreground`
    to `text-foreground/80–85` for legibility over glass.

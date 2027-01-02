@@ -28,12 +28,12 @@ const tools = [
   },
 ];
 
-/** A slim left-aligned stack of glass cards; the scene keeps the right half. */
+/** A slim centred stack of glass cards. */
 const AssessmentTools = () => {
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-16 lg:py-24">
-      <div className="max-w-xl md:ml-[4%]">
-        <motion.div variants={fadeInUp} className="radial-tint mb-8 py-4">
+      <div className="mx-auto max-w-xl">
+        <motion.div variants={fadeInUp} className="radial-tint mb-8 py-4 text-center">
           <h2 className="font-serif text-3xl font-bold text-primary sm:text-4xl">
             Self-Assessment Tools
           </h2>
