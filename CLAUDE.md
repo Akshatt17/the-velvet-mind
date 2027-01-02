@@ -30,6 +30,11 @@ Stack: **Vite + React 18.3 + TypeScript + Tailwind + shadcn**, `HashRouter` (rou
 ### DOM content
 `Index.tsx` → `LandingHero`, then sections wrapped in `DepthSection` (a `whileInView` reveal that also spawns a water ripple): `QuoteOfWeek`, `AboutFounder`, `AssessmentTools`, `LatestArticles`, `GalleryPreview`, then `Footer`. Shared motion variants: `src/lib/motion-variants.ts` (framer-motion v12). Fonts: **Playfair Display** (display serif) + **Inter** (body).
 
+### Loading speed
+- **Pages:** the main bundle holds the pages people open straight from a link, plus Crisis. Give a new page `lazyPage(...)` in `App.tsx`, and a place in `PRELOADED_PAGES` so it is ready before a slide reaches it, only if it is heavy or rarely opened.
+- **Images:** drop originals (1200px wide is enough) into `src/assets/articles` or `src/assets/gallery`; the build makes smaller WebP sizes (`src/lib/responsive-image.ts`). Spread the resolved image onto the `img` and give it `sizes`.
+- **Fonts:** self-hosted from `@fontsource-variable`, declared in `src/index.css`. Do not load them from Google.
+
 ## Current status
 - The redesign is **finished, merged and deployed**: glass panels on every page, the scene site-wide, and the rename.
 - The **brain-flower model was removed**, and the morphing petal centerpiece is **commented out** in `SceneCanvas.tsx` until a later redesign.
