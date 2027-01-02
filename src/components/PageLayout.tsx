@@ -1,28 +1,23 @@
 import { ReactNode } from "react";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ReflectionScene from "@/components/scene/ReflectionScene";
 
 interface PageLayoutProps {
   children: ReactNode;
 }
 
 /**
- * Shared chrome for every non-landing page: the ambient water scene fixed behind
- * everything (no centerpiece — that stays on the landing descent), with the page
- * content layered above it. Sections that want the scene to show through should
- * use translucent glass panes instead of opaque backgrounds (see
+ * Shared layout for every page: content then footer, with room at the top for
+ * the floating nav bar. The scene and the nav bar are mounted once in App, so
+ * pages must not render their own. Sections that want the scene to show through
+ * should use translucent glass panes instead of opaque backgrounds (see
  * docs/design/theme.md).
  */
 const PageLayout = ({ children }: PageLayoutProps) => {
   return (
-    <ReflectionScene variant="ambient">
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </div>
-    </ReflectionScene>
+    <div className="flex min-h-screen flex-col pt-20 lg:pt-24">
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </div>
   );
 };
 

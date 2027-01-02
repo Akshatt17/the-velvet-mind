@@ -6,16 +6,25 @@ import {
 } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
+import { usePageArrival } from "@/hooks/usePageArrival";
 import Reflected from "@/components/water/Reflected";
 
 const LandingHero = () => {
   const reducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 560], [1, 0]);
-  const y = useTransform(scrollY, [0, 560], [0, -72]);
+  const arrived = usePageArrival();
+  const ref = useRef<HTMLElement>(null);
+  // Measured from the hero, not the window, so it holds still while sliding away.
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 96px", "560px 96px"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -72]);
 
   return (
     <section
+      ref={ref}
       aria-label="Welcome"
       className="relative flex min-h-[88vh] items-center justify-center overflow-hidden"
     >
@@ -26,7 +35,7 @@ const LandingHero = () => {
         className="container-custom relative z-10 px-4 py-24 text-center sm:px-6 lg:px-8"
       >
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={arrived ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto mb-10 max-w-3xl text-[10px] uppercase tracking-[0.32em] text-deep-plum-soft sm:text-xs"
@@ -37,7 +46,7 @@ const LandingHero = () => {
         <div className="radial-tint px-6 py-4">
           <Reflected gap={10} className="inline-block">
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={arrived ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.25, ease: "easeOut" }}
               className="font-serif leading-[0.92] tracking-tight text-foreground"
@@ -53,7 +62,7 @@ const LandingHero = () => {
         </div>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={arrived ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55 }}
           className="mt-24 text-xs uppercase tracking-[0.28em] text-deep-plum-soft sm:text-sm"
@@ -62,7 +71,7 @@ const LandingHero = () => {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={arrived ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.85 }}
           className="mt-12 flex justify-center"

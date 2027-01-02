@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef } from "react";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -19,6 +19,8 @@ declare global {
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
+  /** Landing page only: smooth scrolling that drives the scene descent. */
+  enabled: boolean;
 }
 
 /** Current scroll progress 0..1. window.scrollY already reflects the Lenis-smoothed
@@ -30,16 +32,23 @@ const computeProgress = (): number => {
 
 /**
  * Wraps a page in Lenis smooth scrolling and publishes a single scroll-progress
- * ref (0..1) for the scene. Mount per-page (not globally) so other routes keep
- * native scroll. Under prefers-reduced-motion, Lenis is skipped and progress is
+ * ref (0..1) for the scene. While `enabled` is false, pages keep native scroll and
+ * progress rests at 0, so the scene eases back up to the surface. Under prefers-reduced-motion, Lenis is skipped and progress is
  * tracked from native scroll instead.
  */
-const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) => {
+const SmoothScrollProvider = ({ children, enabled }: SmoothScrollProviderProps) => {
   const reducedMotion = useReducedMotion();
   const lenisRef = useRef<Lenis | null>(null);
   const progressRef = useRef(0);
 
-  useEffect(() => {
+  // Layout effect: Lenis must stop before the next frame, or its leftover
+  // momentum would scroll the page being opened.
+  useLayoutEffect(() => {
+    if (!enabled) {
+      progressRef.current = 0;
+      return;
+    }
+
     if (reducedMotion) {
       const onScroll = () => {
         progressRef.current = computeProgress();
@@ -70,7 +79,7 @@ const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) => {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [enabled, reducedMotion]);
 
   return (
     <LenisContext.Provider value={lenisRef.current}>

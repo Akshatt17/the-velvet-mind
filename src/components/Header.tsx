@@ -1,68 +1,76 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { NAV_ITEMS } from "@/lib/nav-items";
 import { NavLink } from "./NavLink";
 import logoMark from "@/assets/logo/velvet-mind-mark.webp";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Articles", href: "/articles" },
-  { label: "Tools", href: "/tools" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Resources", href: "/resources" },
-  { label: "Contact", href: "/contact" },
-];
-
+/**
+ * Floating glass nav bar, mounted once in App above the sliding pages. Only the
+ * bar and its menu take clicks; the space around them passes through to the page.
+ */
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setMobileMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 glass border-b border-border/40">
-      <div className="container-custom">
-        <div className="flex items-center justify-between h-16 lg:h-20 px-4 sm:px-6 lg:px-8">
-          {/* Logo */}
-          <Link to="/" className="flex items-center" aria-label="The Velvet Mind, home">
-            <img src={logoMark} alt="" width={148} height={144} className="h-11 w-auto lg:h-14" />
-          </Link>
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6 lg:top-4">
+      <div className="glass pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pl-5 pr-3 lg:h-16 lg:px-8">
+        {/* Logo */}
+        <Link to="/" className="flex items-center" aria-label="The Velvet Mind, home">
+          <img src={logoMark} alt="" width={148} height={144} className="h-10 w-auto lg:h-12" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navItems.map((item) => (
-              <NavLink key={item.label} to={item.href}>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-8 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.label} to={item.href}>
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden p-2 text-foreground"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        {/* Mobile Menu Button */}
+        <button
+          className="rounded-full p-2 text-foreground lg:hidden"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden glass border-t border-border/40 animate-fade-in">
-          <nav className="container-custom px-4 py-6 space-y-4">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.label}
-                to={item.href}
-                className="block text-base py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
+        <nav
+          id="mobile-menu"
+          className="glass-strong pointer-events-auto mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-5xl animate-fade-in overflow-y-auto rounded-3xl p-3 lg:hidden"
+        >
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.href}
+              className="block rounded-2xl px-4 py-3 text-base"
+              activeClassName="bg-primary/10"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
       )}
     </header>
   );

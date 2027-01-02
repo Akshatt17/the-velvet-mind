@@ -1,5 +1,6 @@
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr } from "@react-three/drei";
+import { useRef } from "react";
 import type { MutableRefObject } from "react";
 import WaterSurface from "@/components/scene/WaterSurface";
 import CameraRig from "@/components/scene/CameraRig";
@@ -26,7 +27,19 @@ interface SceneCanvasProps {
   centerpiece: boolean;
   /** Fired when the centerpiece morph settles into a new beat. */
   onBeat: (beat: number) => void;
+  /** Fired once the first frames are on screen, so the scene can fade in. */
+  onReady: () => void;
 }
+
+/** Waits for the second frame: by then the first, slowest one has been drawn. */
+const ReadySignal = ({ onReady }: Pick<SceneCanvasProps, "onReady">) => {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 2) onReady();
+  });
+  return null;
+};
 
 /**
  * The R3F <Canvas> layer, lazy-loaded so three/fiber stay out of the eager bundle.
@@ -44,6 +57,7 @@ const SceneCanvas = ({
   mobile,
   centerpiece,
   onBeat,
+  onReady,
 }: SceneCanvasProps) => {
   const tier = mobile ? MOBILE_TIER : DESKTOP_TIER;
 
@@ -58,6 +72,7 @@ const SceneCanvas = ({
       linear
       flat
     >
+      <ReadySignal onReady={onReady} />
       <AdaptiveDpr pixelated />
       <CameraRig progress={progress} />
       <WaterSurface ripples={ripples} progress={progress} startTime={startTime} />

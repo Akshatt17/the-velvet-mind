@@ -18,12 +18,12 @@ Every page renders the same fixed, full-screen water scene behind its content
 
 | Variant | Where | What renders |
 |---|---|---|
-| `descent` | Landing page only (`Index.tsx`) | Scroll-scrubbed camera descent into the pond + the morphing petal **centerpiece** (dewdrop → release → bud → bloom → scatter → settle) travelling upper-right → lower-left |
-| `ambient` | Every other page (via `PageLayout`) | The same water, drifting pista-green + rose petals, warm light motes, and soft bloom/vignette — camera resting at the surface, **no centre object** |
+| `descent` | Landing page only | Scroll-scrubbed camera descent into the pond + the morphing petal **centerpiece** (dewdrop → release → bud → bloom → scatter → settle) travelling upper-right → lower-left |
+| `ambient` | Every other page | The same water, drifting pista-green + rose petals, warm light motes, and soft bloom/vignette — camera resting at the surface, **no centre object** |
 
 Rules:
-- Non-landing pages get this automatically by using `PageLayout` — never mount
-  `ReflectionScene` yourself on a page.
+- `App.tsx` mounts the scene once for the whole site — never mount
+  `ReflectionScene` yourself on a page, or it reloads on every page change.
 - The scene's look is **approved and frozen**: water shader + tints
   (`SURFACE_TINT`/`DEEP_TINT`), the `<Canvas linear flat>` colour pipeline,
   petal palette (`PETAL_COLORS`, incl. pista green), bloom/glow, mote drift.
@@ -76,6 +76,8 @@ borderRadius: 16,
   `radial-gradient(ellipse at center, rgba(238,229,213,0.65) 0%, rgba(238,229,213,0) 70%)`.
 - Boxes nested **inside** a glass pane use plain translucent fills
   (`bg-card/50`–`/60`), not another blurred pane.
+- The nav bar is a floating glass pill (`glass rounded-full`) with space around
+  it; its phone menu is a matching rounded panel (see `Header.tsx`).
 - The footer is the same glass as a full-width floating slab (see `Footer.tsx`).
 - **Never** use opaque `bg-card` / `bg-muted` / `bg-background` section fills on
   pages — that's what the migration replaces.
@@ -110,9 +112,11 @@ Playfair Display (serif, display) + Inter (body). Both already loaded.
 
 ## 6. Motion
 
-framer-motion only; the page root is wrapped in
+framer-motion only; the site root is wrapped in
 `<MotionConfig reducedMotion="user">`. No new animation dependencies.
 
+- **Page changes:** the scene and nav bar stay still while page content slides
+  sideways in nav bar order; pages outside the nav bar crossfade (`PageStage`).
 - **Section entrance + exit:** wrap landing-style sections in `DepthSection`
   (`src/components/landing/DepthSection.tsx`). It scrubs opacity/y on both
   viewport edges (rises in over the first ~22% of its traverse, drifts up and

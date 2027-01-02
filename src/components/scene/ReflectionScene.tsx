@@ -20,7 +20,7 @@ interface ReflectionSceneProps {
 }
 
 /**
- * Persistent water background behind the page. Owns the ripple ring buffer and the
+ * Persistent water background, mounted once in App for every page. Owns the ripple ring buffer and the
  * `spawnRipple` contract (unchanged for DepthSection + cursor ripples), lazy-loads
  * the R3F canvas, and falls back to the static `.water-tint` gradient under
  * reduced-motion or when WebGL is unavailable. Deliberately imports no three code
@@ -41,6 +41,10 @@ const ReflectionScene = ({ children, variant }: ReflectionSceneProps) => {
   const writeIndex = useRef(0);
   const startTime = useRef(0);
   const [visible, setVisible] = useState(true);
+
+  // The scene fades in over the gradient once its first frames are drawn.
+  const [ready, setReady] = useState(false);
+  const handleReady = useCallback(() => setReady(true), []);
 
   const api = useMemo<WaterApi>(
     () => ({
@@ -96,17 +100,23 @@ const ReflectionScene = ({ children, variant }: ReflectionSceneProps) => {
         aria-hidden="true"
       >
         {enabled && (
-          <Suspense fallback={null}>
-            <SceneCanvas
-              ripples={ripples}
-              progress={progress}
-              startTime={startTime}
-              visible={visible}
-              mobile={mobile}
-              centerpiece={variant === "descent"}
-              onBeat={handleBeat}
-            />
-          </Suspense>
+          <div
+            className="h-full w-full transition-opacity duration-1000 ease-out"
+            style={{ opacity: ready ? 1 : 0 }}
+          >
+            <Suspense fallback={null}>
+              <SceneCanvas
+                ripples={ripples}
+                progress={progress}
+                startTime={startTime}
+                visible={visible}
+                mobile={mobile}
+                centerpiece={variant === "descent"}
+                onBeat={handleBeat}
+                onReady={handleReady}
+              />
+            </Suspense>
+          </div>
         )}
       </div>
       {children}
