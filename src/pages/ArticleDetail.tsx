@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 import ArticleCard from "@/components/ArticleCard";
+import ArticleSources from "@/components/ArticleSources";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import articlesData from "@/data/articles.json";
@@ -103,6 +104,7 @@ const ArticleDetail = () => {
               </div>
             )}
 
+            <ArticleSources slug={article.slug} />
 
             {/* Author Box */}
             <div className="mt-10 bg-card/50 rounded-2xl p-6 flex items-start gap-4">
